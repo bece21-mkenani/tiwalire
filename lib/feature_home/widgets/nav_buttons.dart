@@ -19,7 +19,7 @@ class NavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 4,
+      elevation: 1,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -28,7 +28,7 @@ class NavButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 40, color: color),
+              Icon(icon, size: 38, color: color),
               const SizedBox(height: 8),
               Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
             ],

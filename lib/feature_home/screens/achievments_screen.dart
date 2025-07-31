@@ -7,7 +7,7 @@ class AchievmentsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Achievments')),
-      body: const Center(child: Text('Achievments')),
+      body: const Center(child: Text('Achievments')),   
     );
   }
 }

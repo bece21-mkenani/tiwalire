@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
-import 'package:tiwalire/feature_home/screens/home_page.dart';
+import 'package:tiwalire/feature_home/screens/main_screen.dart';
 
 void main() {
   runApp(
@@ -15,13 +14,15 @@ void main() {
         defaultHorizontalMargin: 20.0,
         defaultVerticalMargin: 16.0,
         defaultContainerRadius: 16.0,
-        primaryButtonBackgroundColor: Colors.orange, // Primary button background color
+        primaryButtonBackgroundColor:
+            Colors.orange, // Primary button background color
         primaryButtonTextColor: Colors.white, // Primary button text color
       ),
       child: MyApp(), // The root app widget
     ),
   );
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -29,11 +30,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Learn App',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const HomePage(),
+      title: 'Tiwalire App',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const MainWrapper(),
     );
   }
-}                                   
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 
 class GreetingWidget extends StatelessWidget {
@@ -13,16 +14,24 @@ class GreetingWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          'Hello, $name!',
+          'Welcome, $name!',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: GoogleFonts.openSans(
+            textStyle: const TextStyle(
+              fontSize: 24,
+            ),
+          ),
         ),
-        SizedBox(height: 4.0,),
-        const Text('Ready to learn something new today?',textAlign: TextAlign.center,
-         style: TextStyle(
-          fontSize: 16.0,
-        ),),
+        SizedBox(height: 10,),
+        Text('Ready to learn something new today?',textAlign: TextAlign.center,
+         style: GoogleFonts.playfairDisplay(
+            textStyle: TextStyle(
+              fontSize: 18,
+              color: Colors.grey[600],
+            ),
+          ),
+        ),
       ],
-    );
+    );   
   }
 }
