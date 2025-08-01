@@ -30,6 +30,8 @@ class PlayScreen extends StatelessWidget {
           ),
         ],
       ),
+
+      
       body: Container(
         decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
         child: SafeArea(

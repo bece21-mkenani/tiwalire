@@ -39,13 +39,16 @@ class GameCard extends StatelessWidget {
                   height: MediaQuery.of(context).size.height * 0.06,
                   child: FittedBox(
                     fit: BoxFit.contain,
+
+                   // Display game icon but this need to be restructured for better appearance
+                   
                     child: Image.asset(
                       game.iconPath,
                       errorBuilder: (context, error, stackTrace) => 
                           Icon(Icons.games, size: 80, color: game.color),
                     ),
                   ),
-                ),
+               ), 
                 const SizedBox(height: 10),
                 Text(
                   game.title,
