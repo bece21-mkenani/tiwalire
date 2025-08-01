@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import '../models/learning_category.dart';
 
@@ -71,8 +72,8 @@ class _LearningCardState extends State<LearningCard>
                     children: [
                       // Icon
                       Container(
-                        width: 100,
-                        height: 100,
+                        width: 240,
+                        height: 150,
                         decoration: BoxDecoration(
                           color: widget.category.lightColor,
                           borderRadius: BorderRadius.circular(20),
@@ -114,10 +115,12 @@ class _LearningCardState extends State<LearningCard>
                       // Description
                       Text(
                         widget.category.description,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.textSecondary,
-                          height: 1.4,
+                        style: GoogleFonts.lato(
+                          textStyle: const TextStyle(
+                            fontSize: 14,
+                            color: AppColors.textSecondary,
+                            height: 1.4,
+                          ),
                         ),
                         textAlign: TextAlign.center,
                         maxLines: 3,
@@ -155,7 +158,7 @@ class _LearningCardState extends State<LearningCard>
                             onTap: widget.onTap,
                             child: const Center(
                               child: Text(
-                                'Start Learning',
+                                'Continue Learning',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -172,10 +175,12 @@ class _LearningCardState extends State<LearningCard>
                         const SizedBox(height: 12),
                         Text(
                           '${widget.category.progress.toInt()}% Complete',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
-                            fontWeight: FontWeight.w500,
+                          style: GoogleFonts.lato(
+                            textStyle: const TextStyle(
+                              fontSize: 14,
+                              color: AppColors.textSecondary,
+                              height: 1.4,
+                            ),
                           ),
                         ),
                       ],

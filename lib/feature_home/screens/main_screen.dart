@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tiwalire/feature_home/screens/home_page.dart';
-import 'package:tiwalire/feature_home/screens/play_screen.dart';
 import 'package:tiwalire/feature_home/screens/achievments_screen.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
-
+import 'package:tiwalire/feature_play/screens/play_screen.dart';
+  
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
 
