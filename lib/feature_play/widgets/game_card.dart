@@ -35,7 +35,7 @@ class GameCard extends StatelessWidget {
               children: [
                 Container(
                   width: 110,
-                  height: 80,
+                  height:60,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
