@@ -33,22 +33,31 @@ class GameCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Flexible Image Container
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.25,
-                  height: MediaQuery.of(context).size.height * 0.06,
-                  child: FittedBox(
-                    fit: BoxFit.contain,
-
-                   // Display game icon but this need to be restructured for better appearance
-                   
+                Container(
+                  width: 110,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        // ignore: deprecated_member_use
+                        color: game.color,
+                        // ignore: deprecated_member_use
+                        blurRadius: 3,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
                     child: Image.asset(
                       game.iconPath,
-                      errorBuilder: (context, error, stackTrace) => 
+                      errorBuilder: (context, error, stackTrace) =>
                           Icon(Icons.games, size: 80, color: game.color),
                     ),
                   ),
-               ), 
+                ),
                 const SizedBox(height: 10),
                 Text(
                   game.title,
@@ -69,11 +78,16 @@ class GameCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(3, (i) => Icon(
-                    Icons.star,
-                    color: i < game.difficulty ? Colors.amber : Colors.grey[300],
-                    size: 20,
-                  )),
+                  children: List.generate(
+                    3,
+                    (i) => Icon(
+                      Icons.star,
+                      color: i < game.difficulty
+                          ? Colors.amber
+                          : Colors.grey[300],
+                      size: 20,
+                    ),
+                  ),
                 ),
               ],
             ),

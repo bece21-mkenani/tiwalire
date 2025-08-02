@@ -14,7 +14,7 @@ class GameGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount:2,
-        childAspectRatio: 1/1.4,
+        childAspectRatio: 1/1.5,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
       ),

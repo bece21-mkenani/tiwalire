@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tiwalire/constants/app_colors.dart';
-import 'package:tiwalire/constants/app_images.dart';
-import '../models/learning_category.dart';
+import 'package:tiwalire/feature_learn/providers/learn_data.dart';
 import '../widgets/learning_card.dart';
 import '../widgets/progress_widget.dart';
 
@@ -14,54 +13,7 @@ class LearnScreen extends StatefulWidget {
 }
 
 class _LearnScreenState extends State<LearnScreen> {
-  final List<LearningCategory> categories = [
-    LearningCategory(
-      id: 'alphabet',
-      title: 'Alphabet & Spelling',
-      description: 'Learn letters, sounds, and build your first words with fun interactive games',
-      iconPath: 'assets/images/alphImage.jpg',
-      progress: 65,
-      color: AppColors.alphabet,
-      lightColor: Color.alphaBlend(AppColors.alphabet.withAlpha(25), Colors.white),
-    ),
-    LearningCategory(
-      id: 'numbers',
-      title: 'Numbers & Counting',
-      description: 'Discover numbers, counting, and simple math through playful activities',
-      iconPath: AppImages.numImage,
-      progress: 40,
-      color: AppColors.numbers,
-      lightColor: Color.alphaBlend(AppColors.numbers.withAlpha(25), Colors.white),
-    ),
-    LearningCategory(
-      id: 'shapes',
-      title: 'Shapes & Colors',
-      description: 'Explore colorful shapes, patterns, and artistic creativity',
-      iconPath: AppImages.shapImage,
-      progress: 80,
-      color: AppColors.shapes,
-      lightColor: Color.alphaBlend(AppColors.shapes.withAlpha(25), Colors.white),
-    ),
-    LearningCategory(
-      id: 'animals',
-      title: 'Animals & Nature',
-      description: 'Meet amazing animals and learn about the natural world around us',
-      iconPath: AppImages.aniImage,
-      progress: 25,
-      color: AppColors.animals,
-      lightColor: Color.alphaBlend(AppColors.animals.withAlpha(25), Colors.white),
-    ),
-    LearningCategory(
-      id: 'daily-life',
-      title: 'Daily Life & Hygiene',
-      description: 'Build healthy habits and learn important life skills',
-      iconPath: AppImages.hygImage,
-      progress: 90,
-      color: AppColors.dailyLife,
-      lightColor: Color.alphaBlend(AppColors.dailyLife.withAlpha(25), Colors.white),
-    ),
-  ];
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,7 +31,11 @@ class _LearnScreenState extends State<LearnScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_circle_outlined, size: 30, color: Colors.white),
+            icon: const Icon(
+              Icons.account_circle_outlined,
+              size: 30,
+              color: Colors.white,
+            ),
             onPressed: () {},
           ),
         ],
@@ -96,13 +52,22 @@ class _LearnScreenState extends State<LearnScreen> {
                   children: [
                     const SizedBox(height: 20),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
-                        color: Color.alphaBlend(Colors.white.withAlpha(204), Colors.transparent),
+                        color: Color.alphaBlend(
+                          Colors.white.withAlpha(204),
+                          Colors.transparent,
+                        ),
                         borderRadius: BorderRadius.circular(25),
                         boxShadow: [
                           BoxShadow(
-                            color: Color.alphaBlend(AppColors.primary.withAlpha(25), Colors.transparent),
+                            color: Color.alphaBlend(
+                              AppColors.primary.withAlpha(25),
+                              Colors.transparent,
+                            ),
                             blurRadius: 10,
                             offset: const Offset(0, 5),
                           ),
@@ -111,7 +76,11 @@ class _LearnScreenState extends State<LearnScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: const [
-                          Icon(Icons.menu_book, color: AppColors.primary, size: 24),
+                          Icon(
+                            Icons.menu_book,
+                            color: AppColors.primary,
+                            size: 24,
+                          ),
                           SizedBox(width: 8),
                           Text(
                             'Ready to Learn?',
@@ -138,13 +107,15 @@ class _LearnScreenState extends State<LearnScreen> {
                           const TextSpan(text: "Let's Learn\nTogether! "),
                           TextSpan(
                             text: "📚",
-                            style: GoogleFonts.lato(textStyle: const TextStyle(fontSize: 48)),
+                            style: GoogleFonts.lato(
+                              textStyle: const TextStyle(fontSize: 48),
+                            ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 16),
-                     Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 32),
                       child: Text(
                         'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
@@ -154,11 +125,15 @@ class _LearnScreenState extends State<LearnScreen> {
                             color: AppColors.textSecondary,
                             height: 1.4,
                           ),
-                        ),                        textAlign: TextAlign.center,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                     const SizedBox(height: 32),
-                    const ProgressWidget(progress: 60.0, title: 'Your Learning Progress'),
+                    const ProgressWidget(
+                      progress: 60.0,//should be dynamic
+                      title: 'Your Learning Progress',
+                    ),
                     const SizedBox(height: 40),
                   ],
                 ),
@@ -168,14 +143,16 @@ class _LearnScreenState extends State<LearnScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: MediaQuery.of(context).size.width < 600 ? 1 : 3,
+                    crossAxisCount: MediaQuery.of(context).size.width < 600
+                        ? 1
+                        : 3,
                     childAspectRatio: 0.8,
                     crossAxisSpacing: 8,
                     mainAxisSpacing: 8,
                   ),
-                  itemCount: categories.length,
+                  itemCount: LearnData.categories.length,
                   itemBuilder: (context, index) {
-                    return LearningCard(category: categories[index]);
+                    return LearningCard(category: LearnData.categories[index]);
                   },
                 ),
 
@@ -184,11 +161,17 @@ class _LearnScreenState extends State<LearnScreen> {
                 Container(
                   padding: const EdgeInsets.all(32),
                   decoration: BoxDecoration(
-                    color: Color.alphaBlend(Colors.white.withAlpha(229), Colors.transparent),
+                    color: Color.alphaBlend(
+                      Colors.white.withAlpha(229),
+                      Colors.transparent,
+                    ),
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Color.alphaBlend(AppColors.primary.withAlpha(25), Colors.transparent),
+                        color: Color.alphaBlend(
+                          AppColors.primary.withAlpha(25),
+                          Colors.transparent,
+                        ),
                         blurRadius: 20,
                         offset: const Offset(0, 10),
                       ),
@@ -197,7 +180,10 @@ class _LearnScreenState extends State<LearnScreen> {
                   child: Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 12,
+                        ),
                         decoration: BoxDecoration(
                           gradient: AppColors.primaryGradient,
                           borderRadius: BorderRadius.circular(25),
@@ -205,7 +191,11 @@ class _LearnScreenState extends State<LearnScreen> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: const [
-                            Icon(Icons.emoji_events, color: Colors.white, size: 24),
+                            Icon(
+                              Icons.emoji_events,
+                              color: Colors.white,
+                              size: 24,
+                            ),
                             SizedBox(width: 8),
                             Text(
                               'Your Achievements',
@@ -285,7 +275,9 @@ class _LearnScreenState extends State<LearnScreen> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  side: const BorderSide(color: AppColors.primary),
+                                  side: const BorderSide(
+                                    color: AppColors.primary,
+                                  ),
                                 ),
                                 child: const Text(
                                   'View Progress',
