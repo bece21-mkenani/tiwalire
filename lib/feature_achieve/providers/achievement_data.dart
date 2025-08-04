@@ -29,7 +29,7 @@ class AchievementData {
       description: 'Complete 50 math challenges',
       iconPath: AppImages.mathImage,
       pointsRequired: 800,
-      unlocked: true,
+      unlocked:false,
       color: AppColors.numbers,
     ),
     Achievement(
@@ -74,7 +74,7 @@ class AchievementData {
       description: 'Earn 500 stars',
       iconPath: AppImages.starImage,
       pointsRequired: 500,
-      unlocked: true,
+      unlocked: false,
       color: Colors.amber,
     ),
   ];

@@ -147,7 +147,7 @@ class AchievementsScreen extends StatelessWidget {
       ),
       itemCount: achievements.length,
       itemBuilder: (context, index) {
-        return AchievementBadge(achievement: achievements[index]);
+        return Center(child: AchievementBadge(achievement: achievements[index]));
       },
     );
   }
