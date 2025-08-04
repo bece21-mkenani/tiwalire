@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tiwalire/feature_home/screens/home_page.dart';
-import 'package:tiwalire/feature_achieve/screens/achievments_screen.dart';
+import 'package:tiwalire/feature_achieve/screens/achievements_screen.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
 import 'package:tiwalire/feature_play/screens/play_screen.dart';
   
@@ -18,7 +18,7 @@ class _MainWrapperState extends State<MainWrapper> {
     const HomeContent(),
     LearnScreen(),
     const PlayScreen(),
-    const AchievmentsScreen(),
+    const AchievementsScreen(),
 
   ];
 

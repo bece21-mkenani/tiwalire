@@ -15,5 +15,10 @@ class AppImages {
   static const String animalsImage = 'assets/images/animals.jpg';
   static const String memoryImage = 'assets/images/memory.jpg';
   static const String puzzleImage = 'assets/images/puzzle.png';
-
+  static const String readingImage = 'assets/images/reading.png';
+  static const String mathImage = 'assets/images/math.png';
+  static const String starImage = 'assets/images/stars.png';   
+  static const String shapeImage = 'assets/images/shape.jpg';
+  static const String firstStepImage = 'assets/images/first_step.png';
+  static const String alphMasterImage = 'assets/images/alphabet_master.png';
 }
