@@ -78,13 +78,6 @@ class HomeContent extends StatelessWidget {
                   ),
                   NavButton(
                     context: context,
-                    label: '🤖 AI',
-                    color: Colors.indigo,
-                    icon: Icons.auto_awesome,
-                    onTap: () {},
-                  ),
-                  NavButton(
-                    context: context,
                     label: '⚙ Settings',
                     color: Colors.purple,
                     icon: Icons.settings,
