@@ -141,7 +141,7 @@ class AchievementsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 1 / 1.4,
+        childAspectRatio: 1 / 1.45,
         crossAxisSpacing: 8,
         mainAxisSpacing: 8,
       ),
