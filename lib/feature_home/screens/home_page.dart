@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tiwalire/constants/app_images.dart';
+import 'package:tiwalire/feature_home/screens/main_screen.dart';
 import 'package:tiwalire/feature_home/widgets/greeting_widgets.dart';
 import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
 import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
+// Import the wrapper
 
 class HomeContent extends StatelessWidget {
   const HomeContent({super.key});
@@ -60,28 +62,30 @@ class HomeContent extends StatelessWidget {
                     label: '📚 Learn',
                     color: Colors.blue,
                     icon: Icons.book,
-                    onTap: () {},
+                    onTap: () => MainWrapper.navigateTo(context, 1),
                   ),
                   NavButton(
                     context: context,
                     label: '🎮 Play',
                     color: Colors.green,
                     icon: Icons.gamepad,
-                    onTap: () {},
+                    onTap: () => MainWrapper.navigateTo(context, 2),
                   ),
                   NavButton(
                     context: context,
                     label: '🏆 Awards',
                     color: Colors.orange.shade400,
                     icon: Icons.emoji_events,
-                    onTap: () {},
+                    onTap: () => MainWrapper.navigateTo(context, 3),
                   ),
                   NavButton(
                     context: context,
                     label: '⚙ Settings',
                     color: Colors.purple,
                     icon: Icons.settings,
-                    onTap: () {},
+                    onTap: () {
+                      // Handle settings navigation
+                    },
                   ),
                 ],
               ),
