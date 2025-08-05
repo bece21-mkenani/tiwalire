@@ -6,6 +6,7 @@ import 'package:tiwalire/feature_home/widgets/greeting_widgets.dart';
 import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
 import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
+import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 // Import the wrapper
 
 class HomeContent extends StatelessWidget {
@@ -33,7 +34,12 @@ class HomeContent extends StatelessWidget {
               size: 30,
               color: Colors.white,
             ),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+              );
+            },
           ),
         ],
       ),
@@ -83,9 +89,7 @@ class HomeContent extends StatelessWidget {
                     label: '⚙ Settings',
                     color: Colors.purple,
                     icon: Icons.settings,
-                    onTap: () {
-                      // Handle settings navigation
-                    },
+                    onTap: () => MainWrapper.navigateTo(context, 4),
                   ),
                 ],
               ),

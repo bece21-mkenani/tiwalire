@@ -3,6 +3,7 @@ import 'package:tiwalire/feature_home/screens/home_page.dart';
 import 'package:tiwalire/feature_achieve/screens/achievements_screen.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
 import 'package:tiwalire/feature_play/screens/play_screen.dart';
+import 'package:tiwalire/feature_setting/screens/settings_screen.dart';
 
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
@@ -25,6 +26,7 @@ class MainWrapperState extends State<MainWrapper> {
     LearnScreen(),
     const PlayScreen(),
     const AchievementsScreen(),
+    const SettingsScreen(),
   ];
 
   // Public navigation method
@@ -57,6 +59,7 @@ class MainWrapperState extends State<MainWrapper> {
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Learn'),
           BottomNavigationBarItem(icon: Icon(Icons.gamepad), label: 'Play'),
           BottomNavigationBarItem(icon: Icon(Icons.emoji_events), label: 'Awards'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'settings'),
         ],
       ),
     );

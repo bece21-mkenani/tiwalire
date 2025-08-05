@@ -21,4 +21,8 @@ class AppImages {
   static const String shapeImage = 'assets/images/shape.jpg';
   static const String firstStepImage = 'assets/images/first_step.png';
   static const String alphMasterImage = 'assets/images/alphabet_master.png';
+  static const String avatar1 = 'assets/avatars/avatar1.jpg';
+  static const String avatar2 = 'assets/avatars/avatar2.jpg';
+  static const String avatar3 = 'assets/avatars/avatar3.png';
+
 }

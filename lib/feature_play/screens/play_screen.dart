@@ -4,6 +4,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_play/providers/game_data.dart';
 import 'package:tiwalire/feature_play/widgets/game_category_card.dart';
 import 'package:tiwalire/feature_play/widgets/game_grid.dart';
+import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 
 class PlayScreen extends StatelessWidget {
   const PlayScreen({super.key});
@@ -26,7 +27,12 @@ class PlayScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.account_circle_outlined, size: 30, color: Colors.white),
-            onPressed: () {},
+             onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+              );
+            },
           ),
         ],
       ),

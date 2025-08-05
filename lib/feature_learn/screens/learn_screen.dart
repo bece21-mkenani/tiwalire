@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_learn/providers/learn_data.dart';
+import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 import '../widgets/learning_card.dart';
 import '../widgets/progress_widget.dart';
 
@@ -36,7 +37,12 @@ class _LearnScreenState extends State<LearnScreen> {
               size: 30,
               color: Colors.white,
             ),
-            onPressed: () {},
+             onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+              );
+            },
           ),
         ],
       ),

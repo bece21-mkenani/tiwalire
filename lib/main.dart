@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
 
@@ -28,11 +30,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Tiwalire App',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      home: const MainWrapper(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => SettingsProvider()),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Tiwalire App',
+        theme: ThemeData(primarySwatch: Colors.blue),
+        home: const MainWrapper(),
+      ),
     );
   }
 }

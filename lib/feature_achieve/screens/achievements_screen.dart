@@ -5,6 +5,7 @@ import 'package:tiwalire/feature_achieve/models/achievement_model.dart';
 import 'package:tiwalire/feature_achieve/providers/achievement_data.dart';
 import 'package:tiwalire/feature_achieve/widgets/achievement_badge.dart';
 import 'package:tiwalire/feature_achieve/widgets/points_summary.dart';
+import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 
 class AchievementsScreen extends StatelessWidget {
   const AchievementsScreen({super.key});
@@ -31,7 +32,12 @@ class AchievementsScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.account_circle_outlined, size: 30, color: Colors.white),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+              );
+            },
           ),
         ],
       ),
