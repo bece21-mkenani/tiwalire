@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import '../models/learning_category.dart';
 
@@ -16,8 +17,6 @@ class LearningCard extends StatefulWidget {
 
 class _LearningCardState extends State<LearningCard>
     with SingleTickerProviderStateMixin {
-
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -63,7 +62,7 @@ class _LearningCardState extends State<LearningCard>
                   ),
                 ),
               ),
-        
+
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(24),
@@ -96,25 +95,25 @@ class _LearningCardState extends State<LearningCard>
                           ),
                         ),
                       ),
-        
+
                       const SizedBox(height: 20),
-        
+
                       // Title
-                      Text(
-                        widget.category.title,
+                      ImosysTextWidget(
+                        text: widget.category.title,
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                        textAlign: TextAlign.center,
+                        align: TextAlign.center,
                       ),
-        
+
                       const SizedBox(height: 8),
-        
+
                       // Description
-                      Text(
-                        widget.category.description,
+                      ImosysTextWidget(
+                        text: widget.category.description,
                         style: GoogleFonts.lato(
                           textStyle: const TextStyle(
                             fontSize: 14,
@@ -122,13 +121,13 @@ class _LearningCardState extends State<LearningCard>
                             height: 1.4,
                           ),
                         ),
-                        textAlign: TextAlign.center,
+                        align: TextAlign.center,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                       ),
-        
+
                       const SizedBox(height: 24),
-        
+
                       // Action Button
                       Container(
                         width: double.infinity,
@@ -157,8 +156,8 @@ class _LearningCardState extends State<LearningCard>
                             borderRadius: BorderRadius.circular(12),
                             onTap: widget.onTap,
                             child: const Center(
-                              child: Text(
-                                'Continue Learning',
+                              child: ImosysTextWidget(
+                                text: 'Continue Learning',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -169,12 +168,12 @@ class _LearningCardState extends State<LearningCard>
                           ),
                         ),
                       ),
-        
+
                       // Progress text
                       if (widget.category.progress > 0) ...[
                         const SizedBox(height: 12),
-                        Text(
-                          '${widget.category.progress.toInt()}% Complete',
+                        ImosysTextWidget(
+                          text: '${widget.category.progress.toInt()}% Complete',
                           style: GoogleFonts.lato(
                             textStyle: const TextStyle(
                               fontSize: 14,

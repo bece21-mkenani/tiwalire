@@ -91,10 +91,8 @@ class ProfileManagerScreen extends StatelessWidget {
                             onTap: () =>
                                 settingsProvider.updateProfile(profile),
                           );
-                        })
-                        // ignore: unnecessary_to_list_in_spreads
-                        .toList(),
-
+                        }),
+                        
                     // Add Profile Button
                     const SizedBox(height: 20),
                     Card(

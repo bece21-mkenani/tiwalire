@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
 import 'package:tiwalire/feature_home/widgets/greeting_widgets.dart';
@@ -17,8 +18,8 @@ class HomeContent extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
-        title: Text(
-          'TiwalireApp',
+        title: ImosysTextWidget(
+          text: 'TiwalireApp',
           style: GoogleFonts.lato(
             textStyle: const TextStyle(
               fontSize: 24,

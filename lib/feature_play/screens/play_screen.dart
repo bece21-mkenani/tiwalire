@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_play/providers/game_data.dart';
 import 'package:tiwalire/feature_play/widgets/game_category_card.dart';
@@ -14,8 +15,8 @@ class PlayScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
-        title: Text(
-          'Play Games',
+        title: ImosysTextWidget(
+          text: 'Play Games',
           style: GoogleFonts.lato(
             textStyle: const TextStyle(
               fontSize: 24,
@@ -69,8 +70,8 @@ class PlayScreen extends StatelessWidget {
                           children: const [
                             Icon(Icons.games, color: AppColors.primary, size: 24),
                             SizedBox(width: 8),
-                            Text(
-                              'Fun Games',
+                            ImosysTextWidget(
+                              text: 'Fun Games',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -102,8 +103,8 @@ class PlayScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                        Padding(
                         padding: EdgeInsets.symmetric(horizontal: 32),
-                        child: Text(
-                          'Play fun mini-games, earn stars, and learn new things!',
+                        child: ImosysTextWidget(
+                          text: 'Play fun mini-games, earn stars, and learn new things!',
                           style: GoogleFonts.lato(
                             textStyle: const TextStyle(
                               fontSize: 20,
@@ -111,7 +112,7 @@ class PlayScreen extends StatelessWidget {
                               height: 1.4,
                             ),
                           ),
-                          textAlign: TextAlign.center,
+                          align: TextAlign.center,
                         ),
                       ),
                     ],
@@ -123,8 +124,8 @@ class PlayScreen extends StatelessWidget {
                 // Categories Section
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    'Game Categories',
+                  child: ImosysTextWidget(
+                    text: 'Game Categories',
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -177,7 +178,7 @@ class PlayScreen extends StatelessWidget {
                 // All Games Section
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
+                  child: ImosysTextWidget(text: 
                     'All Mini-Games',
                     style: TextStyle(
                       fontSize: 24,

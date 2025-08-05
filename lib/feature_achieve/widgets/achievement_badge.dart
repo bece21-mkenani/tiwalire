@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/feature_achieve/models/achievement_model.dart';
 
 class AchievementBadge extends StatelessWidget {
@@ -52,10 +54,26 @@ class AchievementBadge extends StatelessWidget {
                   else
                     ColorFiltered(
                       colorFilter: const ColorFilter.matrix([
-                        0.2126, 0.7152, 0.0722, 0, 0,
-                        0.2126, 0.7152, 0.0722, 0, 0,
-                        0.2126, 0.7152, 0.0722, 0, 0,
-                        0,      0,      0,      1, 0,
+                        0.2126,
+                        0.7152,
+                        0.0722,
+                        0,
+                        0,
+                        0.2126,
+                        0.7152,
+                        0.0722,
+                        0,
+                        0,
+                        0.2126,
+                        0.7152,
+                        0.0722,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1,
+                        0,
                       ]),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
@@ -64,11 +82,8 @@ class AchievementBadge extends StatelessWidget {
                           width: 80,
                           height: 80,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => Icon(
-                            Icons.lock,
-                            size: 80,
-                            color: Colors.grey,
-                          ),
+                          errorBuilder: (context, error, stackTrace) =>
+                              Icon(Icons.lock, size: 80, color: Colors.grey),
                         ),
                       ),
                     ),
@@ -76,26 +91,27 @@ class AchievementBadge extends StatelessWidget {
                   const SizedBox(height: 10),
 
                   // Title
-                  Text(
-                    achievement.title,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: achievement.unlocked ? Colors.black : Colors.grey,
+                  ImosysTextWidget(
+                    text: achievement.title,
+                    style: GoogleFonts.lato(
+                      textStyle: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
                     ),
-                    textAlign: TextAlign.center,
                   ),
 
                   // Description
-                  Text(
-                    achievement.description,
+                  ImosysTextWidget(
+                    text: achievement.description,
                     style: TextStyle(
                       fontSize: 14,
                       color: achievement.unlocked
                           ? Colors.black87
                           : Colors.grey,
                     ),
-                    textAlign: TextAlign.center,
+                    align: TextAlign.center,
                     maxLines: 2,
                   ),
 
@@ -111,8 +127,8 @@ class AchievementBadge extends StatelessWidget {
                         color: Colors.amber.shade100,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text(
-                        '${achievement.pointsRequired} pts',
+                      child: ImosysTextWidget(
+                        text: '${achievement.pointsRequired} pts',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -131,9 +147,9 @@ class AchievementBadge extends StatelessWidget {
                         color: Colors.grey.shade200,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text(
-                        '${achievement.pointsRequired} pts to unlock',
-                        style: const TextStyle(
+                      child: ImosysTextWidget(
+                        text: '${achievement.pointsRequired} pts to unlock',
+                        style: GoogleFonts.lato(
                           fontSize: 12,
                           color: Colors.grey,
                         ),
@@ -160,8 +176,8 @@ class AchievementBadge extends StatelessWidget {
                       bottomLeft: Radius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'UNLOCKED',
+                  child: const ImosysTextWidget(
+                    text: 'UNLOCKED',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,

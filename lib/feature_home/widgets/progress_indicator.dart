@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 
 class DailyProgress extends StatelessWidget {
   final int completed;
@@ -24,8 +25,10 @@ class DailyProgress extends StatelessWidget {
         children: [
           const Icon(Icons.star, color: Colors.amber),
           const SizedBox(width: 8),
-          Text('Daily Goal: $completed/$total lessons completed!',
-          textAlign: TextAlign.center),
+          ImosysTextWidget(
+            text: 'Daily Goal: $completed/$total lessons completed!',
+            align: TextAlign.center,
+          ),
         ],
       ),
     );

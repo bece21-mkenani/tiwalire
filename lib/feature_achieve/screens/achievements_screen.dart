@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_achieve/models/achievement_model.dart';
 import 'package:tiwalire/feature_achieve/providers/achievement_data.dart';
@@ -12,15 +13,19 @@ class AchievementsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unlocked = AchievementData.allAchievements.where((a) =>  a.unlocked).toList();
-    final locked = AchievementData.allAchievements.where((a) => !a.unlocked).toList();
+    final unlocked = AchievementData.allAchievements
+        .where((a) => a.unlocked)
+        .toList();
+    final locked = AchievementData.allAchievements
+        .where((a) => !a.unlocked)
+        .toList();
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
-        title: Text(
-          'Achievements',
+        title: ImosysTextWidget(
+          text: 'Achievements',
           style: GoogleFonts.lato(
             textStyle: const TextStyle(
               fontSize: 24,
@@ -31,7 +36,11 @@ class AchievementsScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_circle_outlined, size: 30, color: Colors.white),
+            icon: const Icon(
+              Icons.account_circle_outlined,
+              size: 30,
+              color: Colors.white,
+            ),
             onPressed: () {
               Navigator.push(
                 context,
@@ -46,10 +55,7 @@ class AchievementsScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.amber.shade100,
-              Colors.orange.shade100,
-            ],
+            colors: [Colors.amber.shade100, Colors.orange.shade100],
           ),
         ),
         child: SafeArea(
@@ -75,10 +81,14 @@ class AchievementsScreen extends StatelessWidget {
                 child: Center(
                   child: Column(
                     children: [
-                      const Icon(Icons.emoji_events, size: 60, color: Colors.amber),
+                      const Icon(
+                        Icons.emoji_events,
+                        size: 60,
+                        color: Colors.amber,
+                      ),
                       const SizedBox(height: 8),
-                      Text(
-                        'Trophy Room',
+                      ImosysTextWidget(
+                        text: 'Trophy Room',
                         style: GoogleFonts.lato(
                           textStyle: const TextStyle(
                             fontSize: 32,
@@ -93,7 +103,6 @@ class AchievementsScreen extends StatelessWidget {
               ),
 
               // Points Summary
-              
               const PointsSummary(),
 
               // Achievements Grid
@@ -133,11 +142,16 @@ class AchievementsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAchievementsGrid(List<Achievement> achievements, bool isUnlocked) {
+  Widget _buildAchievementsGrid(
+    List<Achievement> achievements,
+    bool isUnlocked,
+  ) {
     if (achievements.isEmpty) {
       return Center(
-        child: Text(
-          isUnlocked ? 'No achievements unlocked yet!' : 'All achievements unlocked!',
+        child: ImosysTextWidget(
+          text: isUnlocked
+              ? 'No achievements unlocked yet!'
+              : 'All achievements unlocked!',
           style: const TextStyle(fontSize: 18, color: AppColors.textSecondary),
         ),
       );
@@ -153,7 +167,9 @@ class AchievementsScreen extends StatelessWidget {
       ),
       itemCount: achievements.length,
       itemBuilder: (context, index) {
-        return Center(child: AchievementBadge(achievement: achievements[index]));
+        return Center(
+          child: AchievementBadge(achievement: achievements[index]),
+        );
       },
     );
   }

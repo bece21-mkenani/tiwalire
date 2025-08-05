@@ -65,7 +65,7 @@ class AchievementData {
       description: 'Complete 30 puzzles',
       iconPath: AppImages.puzzleImage,
       pointsRequired: 700,
-      unlocked: false,
+      unlocked:true,
       color: AppColors.primary,
     ),
     Achievement(
@@ -74,7 +74,7 @@ class AchievementData {
       description: 'Earn 500 stars',
       iconPath: AppImages.starImage,
       pointsRequired: 500,
-      unlocked: true,
+      unlocked:false,
       color: Colors.amber,
     ),
   ];

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/feature_play/models/game_model.dart';
 
 class GameCard extends StatelessWidget {
@@ -35,7 +36,7 @@ class GameCard extends StatelessWidget {
               children: [
                 Container(
                   width: 98,
-                  height:70,
+                  height: 70,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
@@ -59,20 +60,20 @@ class GameCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text(
-                  game.title,
+                ImosysTextWidget(
+                  text: game.title,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
-                  textAlign: TextAlign.center,
+                  align: TextAlign.center,
                   maxLines: 2,
                 ),
                 const SizedBox(height: 5),
-                Text(
-                  game.description,
+                ImosysTextWidget(
+                  text: game.description,
                   style: const TextStyle(fontSize: 14),
-                  textAlign: TextAlign.center,
+                  align: TextAlign.center,
                   maxLines: 2,
                 ),
                 const SizedBox(height: 10),

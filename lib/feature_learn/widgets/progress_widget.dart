@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 
 class ProgressWidget extends StatelessWidget {
@@ -33,8 +34,8 @@ class ProgressWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
+              ImosysTextWidget(
+                text: title,
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -43,14 +44,10 @@ class ProgressWidget extends StatelessWidget {
               ),
               Row(
                 children: [
-                  const Icon(
-                    Icons.star,
-                    color: AppColors.secondary,
-                    size: 20,
-                  ),
+                  const Icon(Icons.star, color: AppColors.secondary, size: 20),
                   const SizedBox(width: 4),
-                  Text(
-                    '${progress.toInt()}%',
+                  ImosysTextWidget(
+                    text: '${progress.toInt()}%',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -67,7 +64,9 @@ class ProgressWidget extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress / 100,
               backgroundColor: AppColors.muted,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                AppColors.primary,
+              ),
               minHeight: 8,
             ),
           ),

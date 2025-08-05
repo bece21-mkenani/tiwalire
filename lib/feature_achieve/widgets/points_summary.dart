@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/feature_achieve/providers/achievement_data.dart';
 
 class PointsSummary extends StatelessWidget {
@@ -48,8 +49,8 @@ class PointsSummary extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Text(
-          label,
+        ImosysTextWidget(
+          text: label,
           style: const TextStyle(
             fontSize: 16,
             color: Colors.grey,

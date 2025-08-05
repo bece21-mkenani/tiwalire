@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_learn/providers/learn_data.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
@@ -20,8 +21,8 @@ class _LearnScreenState extends State<LearnScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
-        title: Text(
-          'Time to Learn',
+        title: ImosysTextWidget(
+          text: 'Time to Learn',
           style: GoogleFonts.lato(
             textStyle: const TextStyle(
               fontSize: 24,
@@ -88,8 +89,8 @@ class _LearnScreenState extends State<LearnScreen> {
                             size: 24,
                           ),
                           SizedBox(width: 8),
-                          Text(
-                            'Ready to Learn?',
+                          ImosysTextWidget(
+                            text: 'Ready to Learn?',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -123,8 +124,8 @@ class _LearnScreenState extends State<LearnScreen> {
                     const SizedBox(height: 16),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 32),
-                      child: Text(
-                        'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
+                      child: ImosysTextWidget(
+                        text: 'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
                         style: GoogleFonts.lato(
                           textStyle: const TextStyle(
                             fontSize: 20,
@@ -132,7 +133,7 @@ class _LearnScreenState extends State<LearnScreen> {
                             height: 1.4,
                           ),
                         ),
-                        textAlign: TextAlign.center,
+                        align: TextAlign.center,
                       ),
                     ),
                     const SizedBox(height: 32),
@@ -203,8 +204,8 @@ class _LearnScreenState extends State<LearnScreen> {
                               size: 24,
                             ),
                             SizedBox(width: 8),
-                            Text(
-                              'Your Achievements',
+                            ImosysTextWidget(
+                              text: 'Your Achievements',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -215,24 +216,24 @@ class _LearnScreenState extends State<LearnScreen> {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      const Text(
-                        'Keep up the amazing work! 🌟',
+                      const ImosysTextWidget(
+                        text: 'Keep up the amazing work! 🌟',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
                         ),
-                        textAlign: TextAlign.center,
+                        align: TextAlign.center,
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        "You're doing fantastic! Continue learning to unlock new achievements and rewards.",
+                      const ImosysTextWidget(
+                        text: "You're doing fantastic! Continue learning to unlock new achievements and rewards.",
                         style: TextStyle(
                           fontSize: 16,
                           color: AppColors.textSecondary,
                           height: 1.4,
                         ),
-                        textAlign: TextAlign.center,
+                        align: TextAlign.center,
                       ),
                       const SizedBox(height: 32),
                       Row(
@@ -259,8 +260,8 @@ class _LearnScreenState extends State<LearnScreen> {
                                   children: const [
                                     Icon(Icons.menu_book),
                                     SizedBox(width: 8),
-                                    Text(
-                                      'Continue Learning',
+                                    ImosysTextWidget(
+                                      text: 'Continue Learning',
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -285,8 +286,8 @@ class _LearnScreenState extends State<LearnScreen> {
                                     color: AppColors.primary,
                                   ),
                                 ),
-                                child: const Text(
-                                  'View Progress',
+                                child: ImosysTextWidget(
+                                  text: 'View Progress',
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,

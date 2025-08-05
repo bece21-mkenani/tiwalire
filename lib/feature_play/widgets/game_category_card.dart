@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 
 class GameCategoryCard extends StatelessWidget {
@@ -27,8 +28,8 @@ class GameCategoryCard extends StatelessWidget {
         children: [
           Icon(icon, size: 40, color: color),
           const SizedBox(height: 8),
-          Text(
-            title,
+          ImosysTextWidget(
+            text: title,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
