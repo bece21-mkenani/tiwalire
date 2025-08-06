@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
+import 'package:imosys_flutter_package/widgets/imosys_button.dart';
 import 'package:provider/provider.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:tiwalire/feature_setting/widgets/profile_card.dart';
@@ -21,7 +23,7 @@ class ProfileManagerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
-
+    final config = ImosysAppWrapper.of(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
@@ -36,7 +38,7 @@ class ProfileManagerScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF8E1), Color(0xFFFFECB3)],
+            colors: [AppColors.offWhite, Color(0xFFFFECB3)],
           ),
         ),
         child: SafeArea(
@@ -92,7 +94,7 @@ class ProfileManagerScreen extends StatelessWidget {
                                 settingsProvider.updateProfile(profile),
                           );
                         }),
-                        
+
                     // Add Profile Button
                     const SizedBox(height: 20),
                     Card(
@@ -110,7 +112,7 @@ class ProfileManagerScreen extends StatelessWidget {
                             color: Colors.green,
                           ),
                         ),
-                        onTap: () => _showAddProfileDialog(context),
+                        onTap: () => _showAddProfileDialog(context, config),
                       ),
                     ),
                   ],
@@ -123,7 +125,7 @@ class ProfileManagerScreen extends StatelessWidget {
     );
   }
 
-  void _showAddProfileDialog(BuildContext context) {
+  void _showAddProfileDialog(BuildContext context, ImosysConfig config) {
     showDialog(
       context: context,
       builder: (context) {
@@ -145,14 +147,14 @@ class ProfileManagerScreen extends StatelessWidget {
                 controller: TextEditingController(),
                 keyboardType: TextInputType.number,
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: config.defaultVerticalMargin),
               ImosysTextField(
                 hint: 'Enter Age',
                 hintFontColor: Colors.grey,
                 controller: TextEditingController(),
                 keyboardType: TextInputType.number,
               ),
-              const SizedBox(height: 10),
+             SizedBox(height: config.defaultVerticalMargin),
               ImosysTextField(
                 hint: 'Enter Grade',
                 hintFontColor: Colors.grey,
@@ -162,9 +164,10 @@ class ProfileManagerScreen extends StatelessWidget {
             ],
           ),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const ImosysTextWidget(text: 'Cancel'),
+            ImosysButton(
+              onTap: () => Navigator.pop(context),
+              text: "Cancel",
+              color: Colors.transparent,
             ),
             TextButton(
               onPressed: () {

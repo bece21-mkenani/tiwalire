@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
+import 'package:tiwalire/constants/strings.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
 import 'package:tiwalire/feature_home/widgets/greeting_widgets.dart';
 import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
@@ -19,14 +21,11 @@ class HomeContent extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
         title: ImosysTextWidget(
-          text: 'TiwalireApp',
-          style: GoogleFonts.lato(
-            textStyle: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
+          text: Strings.featureHome,
+          color: AppColors.white,
+          size: 24,
+          fontWeight: FontWeight.bold,
+          fontFamily: GoogleFonts.poppins().fontFamily,
         ),
         actions: [
           IconButton(
@@ -48,7 +47,7 @@ class HomeContent extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const GreetingWidget(name: 'Kenani'),
+            const GreetingWidget(name: 'Tiwalire'),
             const SizedBox(height: 25),
             NativeAutoCarousel(
               imagePaths: [

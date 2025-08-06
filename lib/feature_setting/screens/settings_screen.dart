@@ -91,7 +91,7 @@ class SettingsScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: SwitchListTile(
+                      child: SwitchListTile(                    
                         subtitle: const ImosysTextWidget(
                             text: "Restrict certain app features"),
                         secondary: const Icon(
@@ -113,21 +113,18 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       child: ImosysTextWidget(
                         text: 'SOUND & AUDIO',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orange[800],
-                          letterSpacing: 1.2,
-                        ),
+                        size: 16,
+                        color: Colors.orange[800],
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     Card(
-                      elevation: 4,
+                      elevation: 4,  
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: SwitchListTile(
-                        subtitle: const ImosysTextWidget(text: "Enable/disable app sounds"),
+                        subtitle: const ImosysTextWidget(text: "Enable/disable app sounds",),
                         secondary: const Icon(
                           Icons.volume_up,
                           color: Colors.orange,

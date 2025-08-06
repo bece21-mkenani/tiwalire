@@ -11,6 +11,8 @@ class GameData {
       iconPath: AppImages.letterImage,
       category: 'Alphabet',
       color: AppColors.alphabet,
+      onTap: () {       // Add your match letter game logic here
+      },
     ),
     Game(
       id: 'balloon_pop',
@@ -19,6 +21,9 @@ class GameData {
       iconPath: AppImages.balloonImage,
       category: 'Numbers',
       color: AppColors.numbers,
+      onTap: () {
+        // Add your balloon pop game logic here
+      },
     ),
     Game(
       id: 'shape_sorter',
@@ -27,6 +32,9 @@ class GameData {
       iconPath: AppImages.shapesImage,
       category: 'Shapes',
       color: AppColors.shapes,
+      onTap: () {
+        // Add your shape sorter game logic here
+      },
     ),
     Game(
       id: 'animal_sounds',
@@ -35,6 +43,9 @@ class GameData {
       iconPath: AppImages.aniImage,
       category: 'Animals',
       color: AppColors.animals,
+      onTap: () {
+        // Navigation should be handled where context is available
+      },
     ),
     Game(
       id: 'memory_cards',
@@ -43,6 +54,9 @@ class GameData {
       iconPath: AppImages.memoryImage,
       category: 'Memory',
       color: AppColors.dailyLife,
+      onTap: () {
+        // Add your memory cards game logic here
+      },
     ),
     Game(
       id: 'simple_puzzles',
@@ -51,6 +65,9 @@ class GameData {
       iconPath: AppImages.puzzleImage,
       category: 'Puzzles',
       color: AppColors.primary,
+      onTap: () {
+        // Add your simple puzzles game logic here
+      },
     ),
   ];
 

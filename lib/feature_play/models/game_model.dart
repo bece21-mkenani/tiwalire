@@ -8,6 +8,7 @@ class Game {
   final String category;
   final Color color;
   final int difficulty;
+  final VoidCallback onTap;
 
   Game({
     required this.id,
@@ -17,5 +18,6 @@ class Game {
     required this.category,
     required this.color,
     this.difficulty = 1,
+     required this.onTap,
   });
 }

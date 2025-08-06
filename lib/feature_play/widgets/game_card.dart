@@ -4,8 +4,9 @@ import 'package:tiwalire/feature_play/models/game_model.dart';
 
 class GameCard extends StatelessWidget {
   final Game game;
+  final VoidCallback onTap;
 
-  const GameCard({super.key, required this.game});
+  const GameCard({super.key, required this.game, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +15,7 @@ class GameCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () {
-          // Navigate to game screen
-        },
+        onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tiwalire/playGames/animal_sounds/providers/quiz_provider.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
@@ -33,6 +34,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => SettingsProvider()),
+        ChangeNotifierProvider(create: (context) => QuizProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
