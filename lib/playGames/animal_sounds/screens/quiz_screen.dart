@@ -6,7 +6,6 @@ import 'package:tiwalire/playGames/animal_sounds/providers/quiz_provider.dart';
 import '../widgets/answer_button.dart';
 import '../widgets/feedback_text.dart';
 import '../widgets/play_sound_button.dart';
-import '../widgets/score_display.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -32,22 +31,25 @@ class _QuizScreenState extends State<QuizScreen> {
     final currentAnimal = quizProvider.animals[state.currentQuestionIndex];
 
     // Show completion dialog when quiz ends
-    if (state.currentQuestionIndex == quizProvider.animals.length - 1 && 
+    if (state.currentQuestionIndex == quizProvider.animals.length - 1 &&
         state.showFeedback) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showDialog(
           context: context,
           barrierDismissible: false,
           builder: (context) => AlertDialog(
-            title: const ImosysTextWidget(text:  'Quiz Completed!'),
-            content: ImosysTextWidget(text: 'Your final score is ${state.score}'),
+            title: const ImosysTextWidget(text: 'Quiz Completed!', size: 20),
+            content: ImosysTextWidget(
+              text: 'Your final score is ${state.score}%',
+              size: 16,
+            ),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
                   quizProvider.resetQuiz();
                 },
-                child: const Text('Play Again'),
+                child: ImosysTextWidget(text: 'Play Again'),
               ),
             ],
           ),
@@ -56,6 +58,7 @@ class _QuizScreenState extends State<QuizScreen> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.orange[50],
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
         iconTheme: IconThemeData(color: Colors.white),
@@ -69,27 +72,48 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           ),
         ),
-        actions: [
-          ScoreDisplay(score: state.score),
-        ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 12.0,
+          bottom: 12.0,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            
-             const Spacer(),
-            Text(
-              'Question ${state.currentQuestionIndex + 1}/${quizProvider.animals.length}',
-              style: const TextStyle(fontSize: 20),
+          children: <Widget>[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.orange[100],
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ImosysTextWidget(
+                text: 'Guess the animal sound!',
+                align: TextAlign.center,
+                size: 20,
+              ),
             ),
-            const SizedBox(height: 30),
-            PlaySoundButton(
-              onPressed: quizProvider.isProcessing
-                  ? null
-                  : () => quizProvider.playCurrentSound(),
-              isProcessing: quizProvider.isProcessing,
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.only(left: 34, right: 34),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ImosysTextWidget(
+                    text:
+                        'Question ${state.currentQuestionIndex + 1}/${quizProvider.animals.length}',
+                    size: 20,
+                  ),
+                  ImosysTextWidget(
+                    text: ' ( Score: ${state.score}%)',
+                    size: 20,
+                    color: Colors.green,
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 30),
             ...currentAnimal.options.map<Widget>((option) {
@@ -102,28 +126,15 @@ class _QuizScreenState extends State<QuizScreen> {
                     : () => quizProvider.checkAnswer(option),
               );
             }),
+            const SizedBox(height: 20),
+            PlaySoundButton(
+              onPressed: quizProvider.isProcessing
+                  ? null
+                  : () => quizProvider.playCurrentSound(),
+              isProcessing: quizProvider.isProcessing,
+            ),
+            const SizedBox(height: 20),
             FeedbackText(state: state),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Container(
-                height: 100,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.orange[400],
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Center(
-                  child: ImosysTextWidget(
-                    text: 'Tap play button and select the correct animal sound',
-                    size: 18,
-                    color: Colors.white,
-                    align: TextAlign.center,
-                    
-                  ),
-                ),
-              ),
-            )
           ],
         ),
       ),

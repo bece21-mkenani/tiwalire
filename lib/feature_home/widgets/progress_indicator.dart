@@ -16,7 +16,7 @@ class DailyProgress extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.amber[50],
+        color: Colors.orange[200],
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

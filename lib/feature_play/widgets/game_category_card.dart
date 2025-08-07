@@ -6,12 +6,15 @@ class GameCategoryCard extends StatelessWidget {
   final String title;
   final IconData icon;
   final Color color;
+  final VoidCallback? onTap;
+
 
   const GameCategoryCard({
     super.key,
     required this.title,
     required this.icon,
     required this.color,
+    this.onTap,
   });
 
   @override

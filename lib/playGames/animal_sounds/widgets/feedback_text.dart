@@ -11,14 +11,27 @@ class FeedbackText extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!state.showFeedback) return const SizedBox.shrink();
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: ImosysTextWidget(
-        text: state.isCorrect ? 'Correct! +10 points' : 'Wrong answer!',
-        size: 18,
-        color: state.isCorrect ? Colors.green : Colors.red,
-        fontWeight: FontWeight.bold,
-      ),
-    );
-  }
-}
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(45),
+          ),
+          content: ImosysTextWidget(
+            text: state.isCorrect ? 'Correct! +10 points' : 'Wrong answer!',
+            align: TextAlign.center,
+            size: 16,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+          backgroundColor: state.isCorrect ? Colors.green : Colors.red,
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.symmetric(horizontal: 40, vertical: MediaQuery.of(context).size.height / 2.5),
+        ),
+      );
+    });
+
+        return const SizedBox.shrink();
+      }
+    }

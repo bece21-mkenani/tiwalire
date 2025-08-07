@@ -13,6 +13,7 @@ class SettingsScreen extends StatelessWidget {
     final settingsProvider = Provider.of<SettingsProvider>(context);
 
     return Scaffold(
+      backgroundColor: Colors.orange[50],
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
         title: const ImosysTextWidget(

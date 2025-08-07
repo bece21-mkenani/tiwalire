@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/playGames/animal_sounds/models/quiz_model.dart';
 
 class AnswerButton extends StatelessWidget {
@@ -25,7 +26,12 @@ class AnswerButton extends StatelessWidget {
           backgroundColor: _getButtonColor(),
           minimumSize: const Size(double.infinity, 50),
         ),
-        child: Text(option),
+        child: ImosysTextWidget(
+          text: option,
+          color: Colors.black,
+          size: 18,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

@@ -1,18 +1,21 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:tiwalire/playGames/animal_sounds/models/quiz_model.dart';
 
 class QuizProvider with ChangeNotifier {
   final AudioPlayer _audioPlayer = AudioPlayer();
-  QuizState _state = QuizState();
+  QuizState _state = QuizState(
+    currentQuestionIndex: 0,
+    score: 0,
+    selectedAnswer: null,
+    showFeedback: false,
+    isCorrect: false,
+  );
   bool _isProcessing = false;
+  Timer? _feedbackTimer;
 
   final List<Animal> animals = [
-    Animal(
-      name: 'Dog',
-      soundPath: 'sounds/dog_barks.mp3',
-      options: ['Dog', 'Cat', 'Cow', 'Bird'],
-    ),
     Animal(
       name: 'Cat',
       soundPath: 'sounds/cat_meow.mp3',
@@ -48,6 +51,21 @@ class QuizProvider with ChangeNotifier {
       soundPath: 'sounds/chicken_cluck.mp3',
       options: ['Duck', 'Owl', 'Bird', 'Chicken'],
     ),
+    Animal(
+      name: 'Pig',
+      soundPath: 'sounds/pig_oink.mp3',
+      options: ['Elephant', 'Pig', 'Hippo', 'Giraffe'],
+    ),
+    Animal(
+      name: 'Duck',
+      soundPath: 'sounds/duck_quack.mp3',
+      options: ['Duck', 'Goose', 'Swan', 'Pelican'],
+    ),
+    Animal(
+      name: 'Dog',
+      soundPath: 'sounds/dog_barks.mp3',
+      options: ['Dog', 'Cat', 'Cow', 'Bird'],
+    ),
   ];
 
   QuizState get state => _state;
@@ -75,40 +93,55 @@ class QuizProvider with ChangeNotifier {
 
     final isCorrect = answer == animals[_state.currentQuestionIndex].name;
 
-    _state = _state.copyWith(
+    // Play feedback sound
+    await _playSound(
+      isCorrect ? 'sounds/correctanswer.mp3' : 'sounds/wronganswer.mp3',
+    );
+
+    _state = QuizState(
+      currentQuestionIndex: _state.currentQuestionIndex,
+      score: isCorrect ? _state.score + 10 : _state.score,
       selectedAnswer: answer,
       showFeedback: true,
       isCorrect: isCorrect,
-      score: isCorrect ? _state.score + 10 : _state.score,
     );
     notifyListeners();
 
-    await Future.delayed(const Duration(seconds: 2));
-    await _nextQuestion();
+    // Clear feedback after delay and move to next question
+    _feedbackTimer?.cancel();
+    _feedbackTimer = Timer(const Duration(seconds: 2), () {
+      _nextQuestion();
+    });
+  }
 
+  Future<void> _nextQuestion() async {
+    final nextIndex = _state.currentQuestionIndex < animals.length - 1
+        ? _state.currentQuestionIndex + 1
+        : 0;
+
+    _state = QuizState(
+      currentQuestionIndex: nextIndex,
+      score: _state.score,
+      selectedAnswer: null,
+      showFeedback: false,
+      isCorrect: false,
+    );
+    notifyListeners();
+
+    await Future.delayed(const Duration(milliseconds: 300));
+    await playCurrentSound();
     _isProcessing = false;
     notifyListeners();
   }
 
-  Future<void> _nextQuestion() async {
-    if (_state.currentQuestionIndex < animals.length - 1) {
-      _state = _state.copyWith(
-        currentQuestionIndex: _state.currentQuestionIndex + 1,
-        selectedAnswer: null,
-        showFeedback: false,
-      );
-      notifyListeners();
-
-      await Future.delayed(const Duration(milliseconds: 300));
-      await playCurrentSound();
-    } else {
-      _state = _state.copyWith(selectedAnswer: null, showFeedback: false);
-      notifyListeners();
-    }
-  }
-
   void resetQuiz() {
-    _state = QuizState();
+    _state = QuizState(
+      currentQuestionIndex: 0,
+      score: 0,
+      selectedAnswer: null,
+      showFeedback: false,
+      isCorrect: false,
+    );
     _isProcessing = false;
     notifyListeners();
     WidgetsBinding.instance.addPostFrameCallback((_) => playCurrentSound());
@@ -116,6 +149,7 @@ class QuizProvider with ChangeNotifier {
 
   @override
   void dispose() {
+    _feedbackTimer?.cancel();
     _audioPlayer.dispose();
     super.dispose();
   }

@@ -25,6 +25,7 @@ class ProfileManagerScreen extends StatelessWidget {
     final settingsProvider = Provider.of<SettingsProvider>(context);
     final config = ImosysAppWrapper.of(context);
     return Scaffold(
+      backgroundColor: Colors.orange[50],
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
         title: const ImosysTextWidget(

@@ -4,6 +4,7 @@ import 'package:tiwalire/playGames/animal_sounds/providers/quiz_provider.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
+import 'package:tiwalire/playGames/ballonPop/providers/balloon_provider.dart';
 
 void main() {
   runApp(
@@ -35,6 +36,7 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (context) => SettingsProvider()),
         ChangeNotifierProvider(create: (context) => QuizProvider()),
+        ChangeNotifierProvider(create: (context) => BalloonProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

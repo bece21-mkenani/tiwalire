@@ -70,8 +70,18 @@ class GameData {
       },
     ),
   ];
-
+  static List<Game> get games => allGames;
+  static List<Game> getGames() {
+    return allGames;
+  }
+  static List<String> getCategories() {
+    return allGames.map((game) => game.category).toSet().toList();
+  }
   static List<Game> gamesByCategory(String category) {
     return allGames.where((game) => game.category == category).toList();
+
+  }
+  void addGame(Game game) {
+    allGames.add(game);
   }
 }

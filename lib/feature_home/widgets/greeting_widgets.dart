@@ -17,7 +17,14 @@ class GreetingWidget extends StatelessWidget {
         ImosysTextWidget(
           text: 'Say hie to, $name!',
           align: TextAlign.center,
-          style: GoogleFonts.openSans(textStyle: const TextStyle(fontSize: 24)),
+          color: Colors.green,
+          style: GoogleFonts.openSans(
+            textStyle: const TextStyle(
+              fontSize: 24,
+              color: Colors.green,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
         SizedBox(height: 10),
         ImosysTextWidget(

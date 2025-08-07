@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:tiwalire/playGames/animal_sounds/screens/quiz_screen.dart';
 import 'package:tiwalire/feature_play/models/game_model.dart';
 import 'package:tiwalire/feature_play/widgets/game_card.dart';
+import 'package:tiwalire/playGames/animal_sounds/screens/quiz_screen.dart';
+import 'package:tiwalire/playGames/ballonPop/screens/balloon_screen.dart';
+import 'package:tiwalire/playGames/latterMatch/screens/alphabet_screen.dart';
+// Import QuizScreen
 // Import your game screens below
 
 class GameGrid extends StatelessWidget {
@@ -25,17 +28,24 @@ class GameGrid extends StatelessWidget {
         final game = games[index];
         return GameCard(
           game: game,
+
+          // controlling the tap action for each game
           onTap: () {
             if (game.id == 'animal_sounds') {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => QuizScreen()),
               );
-            // } else if (game.id == 'memory_cards') {
-            //   Navigator.push(
-            //     context,
-            //     MaterialPageRoute(builder: (_) => MemoryCardsScreen()),
-            //   );
+            } else if (game.id == 'match_letter') {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => AlphabetScreen()),
+              );
+            } else if (game.id == 'balloon_pop') {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => BalloonScreen()),
+              );
             }
             // Add more routes for other games as needed
           },

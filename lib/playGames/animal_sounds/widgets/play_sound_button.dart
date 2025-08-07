@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 
 class PlaySoundButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -16,8 +18,14 @@ class PlaySoundButton extends StatelessWidget {
       onPressed: isProcessing ? null : onPressed,
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+        backgroundColor: AppColors.tertiary,
+        
       ),
-      child: const Text('Play Sound'),
+      child: ImosysTextWidget(
+        text: 'Play Sound',
+        color: Colors.white,
+        size: 18,
+        fontWeight: FontWeight.bold,),
     );
   }
 }
