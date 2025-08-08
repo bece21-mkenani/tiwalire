@@ -69,42 +69,6 @@ class SettingsScreen extends StatelessWidget {
                         }).toList(),
                       ),
                     ),
-
-                    // Parental Mode Status
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 20,
-                        left: 16,
-                        bottom: 8,
-                      ),
-                      child: ImosysTextWidget(
-                        text: 'PARENTAL CONTROLS',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orange[800],
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                    ),
-                    Card(
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: SwitchListTile(                    
-                        subtitle: const ImosysTextWidget(
-                            text: "Restrict certain app features"),
-                        secondary: const Icon(
-                          Icons.family_restroom,
-                          color: Colors.purple,
-                        ),
-                        value: settingsProvider.parentalMode,
-                        onChanged: (value) =>
-                            settingsProvider.toggleParentalMode(),
-                      ),
-                    ),
-
                     // Sound Settings
                     Padding(
                       padding: const EdgeInsets.only(
@@ -120,12 +84,14 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ),
                     Card(
-                      elevation: 4,  
+                      elevation: 4,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: SwitchListTile(
-                        subtitle: const ImosysTextWidget(text: "Enable/disable app sounds",),
+                        subtitle: const ImosysTextWidget(
+                          text: "Enable/disable app sounds",
+                        ),
                         secondary: const Icon(
                           Icons.volume_up,
                           color: Colors.orange,

@@ -47,41 +47,6 @@ class GameData {
         // Navigation should be handled where context is available
       },
     ),
-    Game(
-      id: 'memory_cards',
-      title: 'Memory Cards',
-      description: 'Find matching pairs of cards',
-      iconPath: AppImages.memoryImage,
-      category: 'Memory',
-      color: AppColors.dailyLife,
-      onTap: () {
-        // Add your memory cards game logic here
-      },
-    ),
-    Game(
-      id: 'simple_puzzles',
-      title: 'Simple Puzzles',
-      description: 'Complete pictures by arranging pieces',
-      iconPath: AppImages.puzzleImage,
-      category: 'Puzzles',
-      color: AppColors.primary,
-      onTap: () {
-        // Add your simple puzzles game logic here
-      },
-    ),
   ];
-  static List<Game> get games => allGames;
-  static List<Game> getGames() {
-    return allGames;
-  }
-  static List<String> getCategories() {
-    return allGames.map((game) => game.category).toSet().toList();
-  }
-  static List<Game> gamesByCategory(String category) {
-    return allGames.where((game) => game.category == category).toList();
 
-  }
-  void addGame(Game game) {
-    allGames.add(game);
-  }
 }

@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_play/providers/game_data.dart';
-import 'package:tiwalire/feature_play/widgets/game_category_card.dart';
 import 'package:tiwalire/feature_play/widgets/game_grid.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 
@@ -28,8 +27,12 @@ class PlayScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.account_circle_outlined, size: 30, color: Colors.white),
-             onPressed: () {
+            icon: const Icon(
+              Icons.account_circle_outlined,
+              size: 30,
+              color: Colors.white,
+            ),
+            onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
@@ -39,7 +42,6 @@ class PlayScreen extends StatelessWidget {
         ],
       ),
 
-      
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -52,7 +54,10 @@ class PlayScreen extends StatelessWidget {
                   children: [
                     const SizedBox(height: 20),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
@@ -94,16 +99,19 @@ class PlayScreen extends StatelessWidget {
                           const TextSpan(text: "Let's Play\nTogether! "),
                           TextSpan(
                             text: "🎮",
-                            style: GoogleFonts.lato(textStyle: const TextStyle(fontSize: 48)),
+                            style: GoogleFonts.lato(
+                              textStyle: const TextStyle(fontSize: 48),
+                            ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 16),
-                     Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 32),
                       child: ImosysTextWidget(
-                        text: 'Play fun mini-games, earn stars, and learn new things!',
+                        text:
+                            'Play fun mini-games, earn stars, and learn new things!',
                         style: GoogleFonts.lato(
                           textStyle: const TextStyle(
                             fontSize: 20,
@@ -117,80 +125,29 @@ class PlayScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 32),
-              
-              // Categories Section
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: ImosysTextWidget(
-                  text: 'Game Categories',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              
-              SizedBox(
-                height: 120,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: const [
-                    GameCategoryCard(
-                      title: 'Alphabet',
-                      icon: Icons.abc,
-                      color: AppColors.alphabet,
-                    ),
-                    SizedBox(width: 16),
-                    GameCategoryCard(
-                      title: 'Numbers',
-                      icon: Icons.numbers,
-                      color: AppColors.numbers,
-                    ),
-                    SizedBox(width: 16),
-                    GameCategoryCard(
-                      title: 'Shapes',
-                      icon: Icons.shape_line,
-                      color: AppColors.shapes,
-                    ),
-                    SizedBox(width: 16),
-                    GameCategoryCard(
-                      title: 'Animals',
-                      icon: Icons.pets,
-                      color: AppColors.animals,
-                    ),
-                    SizedBox(width: 16),
-                    GameCategoryCard(
-                      title: 'Memory',
-                      icon: Icons.memory,
-                      color: AppColors.dailyLife,
-                    ),
-                  ],
-                ),
-              ),
-              
-              const SizedBox(height: 32),
-              
+
               // All Games Section
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: ImosysTextWidget(text: 
-                  'All Mini-Games',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+              Center(
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: ImosysTextWidget(
+                    text: 'All Mini-Games',
+                    align: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.green,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              
+
               // Game Grid
               GameGrid(games: GameData.allGames),
-              
+
               const SizedBox(height: 40),
             ],
           ),

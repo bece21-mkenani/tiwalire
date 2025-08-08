@@ -4,8 +4,7 @@ import 'package:tiwalire/feature_play/widgets/game_card.dart';
 import 'package:tiwalire/playGames/animal_sounds/screens/quiz_screen.dart';
 import 'package:tiwalire/playGames/ballonPop/screens/balloon_screen.dart';
 import 'package:tiwalire/playGames/latterMatch/screens/alphabet_screen.dart';
-// Import QuizScreen
-// Import your game screens below
+import 'package:tiwalire/playGames/shape_sorter/screens/shape_screen.dart';
 
 class GameGrid extends StatelessWidget {
   final List<Game> games;
@@ -46,7 +45,13 @@ class GameGrid extends StatelessWidget {
                 context,
                 MaterialPageRoute(builder: (_) => BalloonScreen()),
               );
+            }else if (game.id == 'shape_sorter') {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ShapeSorterScreen()),
+              );
             }
+
             // Add more routes for other games as needed
           },
         );

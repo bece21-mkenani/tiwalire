@@ -7,7 +7,6 @@ import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 
 class SettingsProvider with ChangeNotifier {
   bool _soundEnabled = true;
-  bool _parentalMode = true;
   String _language = 'English';
   Profile _currentProfile = Profile(
     name: 'Mphatso',
@@ -17,17 +16,11 @@ class SettingsProvider with ChangeNotifier {
   );
 
   bool get soundEnabled => _soundEnabled;
-  bool get parentalMode => _parentalMode;
   String get language => _language;
   Profile get currentProfile => _currentProfile;
 
   void toggleSound() {
     _soundEnabled = !_soundEnabled;
-    notifyListeners();
-  }
-
-  void toggleParentalMode() {
-    _parentalMode = !_parentalMode;
     notifyListeners();
   }
 
@@ -62,12 +55,6 @@ class SettingsProvider with ChangeNotifier {
         color: Colors.orange,
       ),
       SettingItem(
-        title: 'Parental Controls',
-        icon: Icons.family_restroom,
-        onTap: toggleParentalMode,
-        color: Colors.purple,
-      ),
-      SettingItem(
         title: 'Reset Progress',
         icon: Icons.restart_alt,
         onTap: () => _showResetDialog(context),
@@ -100,8 +87,6 @@ class SettingsProvider with ChangeNotifier {
             children: [
               _buildLanguageOption(context, 'English'),
               _buildLanguageOption(context, 'Chichewa'),
-              _buildLanguageOption(context, 'French'),
-              _buildLanguageOption(context, 'Spanish'),
             ],
           ),
         );
