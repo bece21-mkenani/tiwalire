@@ -4,6 +4,7 @@ import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_learn/providers/learn_data.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/learn_tab/alphabet/screens/alphabet_screen.dart';
 import '../widgets/learning_card.dart';
 import '../widgets/progress_widget.dart';
 
@@ -15,9 +16,9 @@ class LearnScreen extends StatefulWidget {
 }
 
 class _LearnScreenState extends State<LearnScreen> {
-  
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       backgroundColor: Colors.orange[50],
       appBar: AppBar(
@@ -39,7 +40,7 @@ class _LearnScreenState extends State<LearnScreen> {
               size: 30,
               color: Colors.white,
             ),
-             onPressed: () {
+            onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
@@ -124,7 +125,8 @@ class _LearnScreenState extends State<LearnScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: ImosysTextWidget(
-                      text: 'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
+                      text:
+                          'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
                       style: GoogleFonts.lato(
                         textStyle: const TextStyle(
                           fontSize: 20,
@@ -137,13 +139,13 @@ class _LearnScreenState extends State<LearnScreen> {
                   ),
                   const SizedBox(height: 32),
                   const ProgressWidget(
-                    progress: 60.0,//should be dynamic
+                    progress: 80,
                     title: 'Your Learning Progress',
                   ),
                   const SizedBox(height: 40),
                 ],
               ),
-      
+
               // Categories Grid
               GridView.builder(
                 shrinkWrap: true,
@@ -158,10 +160,20 @@ class _LearnScreenState extends State<LearnScreen> {
                 ),
                 itemCount: LearnData.categories.length,
                 itemBuilder: (context, index) {
-                  return LearningCard(category: LearnData.categories[index]);
+                  return LearningCard(
+                    category: LearnData.categories[index],
+                    onTap: () {
+                      if (LearnData.categories[index].id == 'alphabet') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => AlphabetScreen()),
+                        );
+                      }     
+                    },
+                  );
                 },
               ),
-      
+
               // Achievements Section
               const SizedBox(height: 40),
               Container(
@@ -226,7 +238,8 @@ class _LearnScreenState extends State<LearnScreen> {
                     ),
                     const SizedBox(height: 12),
                     const ImosysTextWidget(
-                      text: "You're doing fantastic! Continue learning to unlock new achievements and rewards.",
+                      text:
+                          "You're doing fantastic! Continue learning to unlock new achievements and rewards.",
                       style: TextStyle(
                         fontSize: 16,
                         color: AppColors.textSecondary,

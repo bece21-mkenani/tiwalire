@@ -1,5 +1,4 @@
 class AppImages {
-  // logos
   static const String logo = "assets/images/logo.png";
   static const String image0 = 'assets/images/images0.jpg';
   static const String image1 = 'assets/images/images1.jpg';
@@ -24,4 +23,8 @@ class AppImages {
   static const String avatar1 = 'assets/avatars/avatar1.jpg';
   static const String avatar2 = 'assets/avatars/avatar2.jpg';
   static const String avatar3 = 'assets/avatars/avatar3.png';
+  // alphabet images
+  static const String apple = "assets/images/apple.jpg";
+  static const String ball = "assets/images/ball.jpg";
+  static const String goat = "assets/images/goat.jpg";
 }

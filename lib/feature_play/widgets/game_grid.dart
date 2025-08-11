@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:tiwalire/feature_play/models/game_model.dart';
 import 'package:tiwalire/feature_play/widgets/game_card.dart';
-import 'package:tiwalire/playGames/animal_sounds/screens/quiz_screen.dart';
-import 'package:tiwalire/playGames/ballonPop/screens/balloon_screen.dart';
-import 'package:tiwalire/playGames/latterMatch/screens/alphabet_screen.dart';
-import 'package:tiwalire/playGames/shape_sorter/screens/shape_screen.dart';
+import 'package:tiwalire/play_tab/animal_sounds/screens/quiz_screen.dart';
+import 'package:tiwalire/play_tab/ballonPop/screens/balloon_screen.dart';
+import 'package:tiwalire/play_tab/latterMatch/screens/alphabet_screen.dart';
+import 'package:tiwalire/play_tab/shape_sorter/screens/shape_screen.dart';
 
 class GameGrid extends StatelessWidget {
   final List<Game> games;

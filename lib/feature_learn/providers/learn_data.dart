@@ -56,17 +56,5 @@ class LearnData {
         Colors.white,
       ),
     ),
-    LearningCategory(
-      id: 'daily-life',
-      title: 'Daily Life & Hygiene',
-      description: 'Build healthy habits and learn important life skills',
-      iconPath: AppImages.hygImage,
-      progress: 90,
-      color: AppColors.dailyLife,
-      lightColor: Color.alphaBlend(
-        AppColors.dailyLife.withAlpha(25),
-        Colors.white,
-      ),
-    ),
   ];
 }

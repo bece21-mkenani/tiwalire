@@ -5,7 +5,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import '../models/learning_category.dart';
 
 class LearningCard extends StatefulWidget {
-  final LearningCategory category;
+  final  LearningCategory category;
   final VoidCallback? onTap;
 
   const LearningCard({super.key, required this.category, this.onTap});

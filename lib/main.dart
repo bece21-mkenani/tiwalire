@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tiwalire/playGames/animal_sounds/providers/quiz_provider.dart';
+import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
+import 'package:tiwalire/play_tab/animal_sounds/providers/quiz_provider.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
-import 'package:tiwalire/playGames/ballonPop/providers/balloon_provider.dart';
-import 'package:tiwalire/playGames/shape_sorter/provider/shape_provider.dart';
+import 'package:tiwalire/play_tab/ballonPop/providers/balloon_provider.dart';
+import 'package:tiwalire/play_tab/shape_sorter/provider/shape_provider.dart';
 
 void main() {
   runApp(
@@ -38,7 +39,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => SettingsProvider()),
         ChangeNotifierProvider(create: (context) => QuizProvider()),
         ChangeNotifierProvider(create: (context) => BalloonProvider()),
-         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
+        ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
+        ChangeNotifierProvider(create: (context) =>  AlphabetProvider()),
+        
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
