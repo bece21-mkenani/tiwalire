@@ -27,4 +27,7 @@ class AppImages {
   static const String apple = "assets/images/apple.jpg";
   static const String ball = "assets/images/ball.jpg";
   static const String goat = "assets/images/goat.jpg";
+  // numbering images
+  static const String one = "assets/images/one.jpg";
+  static const String two = "assets/images/two.jpg";
 }

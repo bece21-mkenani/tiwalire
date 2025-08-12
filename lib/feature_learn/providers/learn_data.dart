@@ -43,18 +43,18 @@ class LearnData {
         Colors.white,
       ),
     ),
-    LearningCategory(
-      id: 'animals',
-      title: 'Animals & Nature',
-      description:
-          'Meet amazing animals and learn about the natural world around us',
-      iconPath: AppImages.aniImage,
-      progress: 25,
-      color: AppColors.animals,
-      lightColor: Color.alphaBlend(
-        AppColors.animals.withAlpha(25),
-        Colors.white,
-      ),
-    ),
+    // LearningCategory(
+    //   id: 'animals',
+    //   title: 'Animals & Nature',
+    //   description:
+    //       'Meet amazing animals and learn about the natural world around us',
+    //   iconPath: AppImages.aniImage,
+    //   progress: 25,
+    //   color: AppColors.animals,
+    //   lightColor: Color.alphaBlend(
+    //     AppColors.animals.withAlpha(25),
+    //     Colors.white,
+    //   ),
+    // ),
   ];
 }

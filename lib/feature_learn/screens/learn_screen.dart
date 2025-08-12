@@ -5,6 +5,9 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_learn/providers/learn_data.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 import 'package:tiwalire/learn_tab/alphabet/screens/alphabet_screen.dart';
+import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
+import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
+import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
 import '../widgets/learning_card.dart';
 import '../widgets/progress_widget.dart';
 
@@ -18,7 +21,6 @@ class LearnScreen extends StatefulWidget {
 class _LearnScreenState extends State<LearnScreen> {
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.orange[50],
       appBar: AppBar(
@@ -168,13 +170,29 @@ class _LearnScreenState extends State<LearnScreen> {
                           context,
                           MaterialPageRoute(builder: (_) => AlphabetScreen()),
                         );
-                      }     
+                      } else if (LearnData.categories[index].id == 'numbers') {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => NumberScreen()),
+                        );
+                      } else if (LearnData.categories[index].id == 'shapes') {
+                        final allShapes = ShapesRepository.getShapes();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ShapesColorsScreen(
+                              shapes: allShapes, // Pass all shapes
+                              initialIndex: index, // Pass current index
+                            ),
+                          ),
+                        );
+                      }
                     },
                   );
                 },
               ),
 
-              // Achievements Section
+              // Achievements Section ShapesColorsScreen
               const SizedBox(height: 40),
               Container(
                 padding: const EdgeInsets.all(32),

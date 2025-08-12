@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
+import 'package:tiwalire/learn_tab/numbers/providers/number_provider.dart';
 import 'package:tiwalire/play_tab/animal_sounds/providers/quiz_provider.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
@@ -41,6 +42,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => BalloonProvider()),
         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
         ChangeNotifierProvider(create: (context) =>  AlphabetProvider()),
+        ChangeNotifierProvider(create: (context) =>    NumberProvider()),
+      
         
       ],
       child: MaterialApp(
