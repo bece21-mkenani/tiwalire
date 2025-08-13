@@ -5,7 +5,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import '../models/learning_category.dart';
 
 class LearningCard extends StatefulWidget {
-  final  LearningCategory category;
+  final LearningCategory category;
   final VoidCallback? onTap;
 
   const LearningCard({super.key, required this.category, this.onTap});
@@ -38,7 +38,6 @@ class _LearningCardState extends State<LearningCard>
         child: Column(
           children: [
             // Progress indicator
-            if (widget.category.progress > 0)
               Container(
                 height: 4,
                 decoration: BoxDecoration(
@@ -50,7 +49,6 @@ class _LearningCardState extends State<LearningCard>
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: widget.category.progress / 100,
                   child: Container(
                     decoration: BoxDecoration(
                       color: widget.category.color,
@@ -157,7 +155,7 @@ class _LearningCardState extends State<LearningCard>
                             onTap: widget.onTap,
                             child: const Center(
                               child: ImosysTextWidget(
-                                text: 'Continue Learning',
+                                text: 'LEARN',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -168,21 +166,6 @@ class _LearningCardState extends State<LearningCard>
                           ),
                         ),
                       ),
-
-                      // Progress text
-                      if (widget.category.progress > 0) ...[
-                        const SizedBox(height: 12),
-                        ImosysTextWidget(
-                          text: '${widget.category.progress.toInt()}% Complete',
-                          style: GoogleFonts.lato(
-                            textStyle: const TextStyle(
-                              fontSize: 14,
-                              color: AppColors.textSecondary,
-                              height: 1.4,
-                            ),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),

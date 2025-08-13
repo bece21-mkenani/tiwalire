@@ -5,7 +5,6 @@ class LearningCategory {
   final String title;
   final String description;
   final String iconPath;
-  final double progress;
   final Color color;
   final Color lightColor;
 
@@ -14,7 +13,6 @@ class LearningCategory {
     required this.title,
     required this.description,
     required this.iconPath,
-    required this.progress,
     required this.color,
     required this.lightColor,
   });

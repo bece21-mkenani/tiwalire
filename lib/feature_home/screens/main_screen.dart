@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tiwalire/feature_home/screens/home_page.dart';
-import 'package:tiwalire/feature_achieve/screens/achievements_screen.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
 import 'package:tiwalire/feature_play/screens/play_screen.dart';
 import 'package:tiwalire/feature_setting/screens/settings_screen.dart';
+import 'package:tiwalire/feature_study/screens/study_screen.dart';
 
 class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
@@ -23,9 +23,9 @@ class MainWrapperState extends State<MainWrapper> {
 
   final List<Widget> _screens = [
     const HomeContent(),
-    LearnScreen(),
+         LearnScreen(),
     const PlayScreen(),
-    const AchievementsScreen(),
+    const StudyScreen(),
     const SettingsScreen(),
   ];
 
@@ -58,7 +58,7 @@ class MainWrapperState extends State<MainWrapper> {
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Learn'),
           BottomNavigationBarItem(icon: Icon(Icons.gamepad), label: 'Play'),
-          BottomNavigationBarItem(icon: Icon(Icons.emoji_events), label: 'Awards'),
+          BottomNavigationBarItem(icon: Icon(Icons.bookmark_add), label: 'Study'),
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'settings'),
         ],
       ),

@@ -80,9 +80,9 @@ class HomeContent extends StatelessWidget {
                   ),
                   NavButton(
                     context: context,
-                    label: '🏆 Awards',
+                    label: '📖 Study',
                     color: Colors.orange.shade400,
-                    icon: Icons.emoji_events,
+                    icon: Icons.bookmark_add,
                     onTap: () => MainWrapper.navigateTo(context, 3),
                   ),
                   NavButton(

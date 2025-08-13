@@ -3,13 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_learn/providers/learn_data.dart';
+import 'package:tiwalire/feature_learn/widgets/learning_card.dart';
+import 'package:tiwalire/feature_learn/widgets/progress_widget.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/feature_study/screens/study_screen.dart';
 import 'package:tiwalire/learn_tab/alphabet/screens/alphabet_screen.dart';
 import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
 import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
-import '../widgets/learning_card.dart';
-import '../widgets/progress_widget.dart';
+import 'package:confetti/confetti.dart';
 
 class LearnScreen extends StatefulWidget {
   const LearnScreen({super.key});
@@ -19,6 +21,73 @@ class LearnScreen extends StatefulWidget {
 }
 
 class _LearnScreenState extends State<LearnScreen> {
+  void _showCongratsDialog() {
+    final confettiController = ConfettiController(
+      duration: const Duration(seconds: 5),
+    );
+
+    confettiController.play();
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              ConfettiWidget(
+                confettiController: confettiController,
+                blastDirectionality: BlastDirectionality.explosive,
+                shouldLoop: false,
+                emissionFrequency: 0.08,
+                numberOfParticles: 12,
+                gravity: 0.3,
+                colors: const [Colors.pink, Colors.purple, Colors.orange],
+                createParticlePath: _flowerParticlePath, // flower shape
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.emoji_events, size: 60, color: Colors.orange),
+                    SizedBox(height: 10),
+                    ImosysTextWidget(
+                      text: "Congratulations!",
+                      size: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    SizedBox(height: 8),
+                    ImosysTextWidget(
+                      text: "You unlocked a new achievement!",
+                      align: TextAlign.center,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ).then((_) {
+      confettiController.stop();
+      confettiController.dispose();
+    });
+  }
+
+  Path _flowerParticlePath(Size size) {
+    final path = Path();
+    path.addOval(Rect.fromCircle(center: const Offset(0, 0), radius: 8));
+    return path;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -181,8 +250,8 @@ class _LearnScreenState extends State<LearnScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => ShapesColorsScreen(
-                              shapes: allShapes, // Pass all shapes
-                              initialIndex: index, // Pass current index
+                              shapes: allShapes,
+                              initialIndex: index,
                             ),
                           ),
                         );
@@ -192,7 +261,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 },
               ),
 
-              // Achievements Section ShapesColorsScreen
+              // Achievements Section
               const SizedBox(height: 40),
               Container(
                 padding: const EdgeInsets.all(32),
@@ -226,19 +295,23 @@ class _LearnScreenState extends State<LearnScreen> {
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          Icon(
+                        children: [
+                          const Icon(
                             Icons.emoji_events,
                             color: Colors.white,
                             size: 24,
                           ),
-                          SizedBox(width: 8),
-                          ImosysTextWidget(
-                            text: 'Your Achievements',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          const SizedBox(width: 8),
+                          // ⭐ Wrapped with GestureDetector
+                          GestureDetector(
+                            onTap: _showCongratsDialog,
+                            child: const ImosysTextWidget(
+                              text: 'Your Achievements',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ],
@@ -285,45 +358,32 @@ class _LearnScreenState extends State<LearnScreen> {
                                 ),
                                 elevation: 8,
                               ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: const [
-                                  Icon(Icons.menu_book),
-                                  SizedBox(width: 8),
-                                  ImosysTextWidget(
-                                    text: 'Continue Learning',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => StudyScreen(),
                                     ),
-                                  ),
-                                ],
+                                  );
+                                },
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: const [
+                                    Icon(Icons.menu_book),
+                                    SizedBox(width: 8),
+                                    ImosysTextWidget(
+                                      text: 'Continue Learning',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 10),
-                            OutlinedButton(
-                              onPressed: () {},
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.primary,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                  vertical: 16,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                side: const BorderSide(
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                              child: ImosysTextWidget(
-                                text: 'View Progress',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
                           ],
                         ),
                       ],

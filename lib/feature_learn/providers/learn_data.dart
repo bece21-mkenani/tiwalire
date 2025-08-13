@@ -11,7 +11,6 @@ class LearnData {
       description:
           'Learn letters, sounds, and build your first words with fun interactive games',
       iconPath: AppImages.alpImage,
-      progress: 65,
       color: AppColors.alphabet,
       lightColor: Color.alphaBlend(
         AppColors.alphabet.withAlpha(25),
@@ -24,7 +23,6 @@ class LearnData {
       description:
           'Discover numbers, counting, and simple math through playful activities',
       iconPath: AppImages.numImage,
-      progress: 40,
       color: AppColors.numbers,
       lightColor: Color.alphaBlend(
         AppColors.numbers.withAlpha(25),
@@ -36,25 +34,12 @@ class LearnData {
       title: 'Shapes & Colors',
       description: 'Explore colorful shapes, patterns, and artistic creativity',
       iconPath: AppImages.shapImage,
-      progress: 80,
+
       color: AppColors.shapes,
       lightColor: Color.alphaBlend(
         AppColors.shapes.withAlpha(25),
         Colors.white,
       ),
     ),
-    // LearningCategory(
-    //   id: 'animals',
-    //   title: 'Animals & Nature',
-    //   description:
-    //       'Meet amazing animals and learn about the natural world around us',
-    //   iconPath: AppImages.aniImage,
-    //   progress: 25,
-    //   color: AppColors.animals,
-    //   lightColor: Color.alphaBlend(
-    //     AppColors.animals.withAlpha(25),
-    //     Colors.white,
-    //   ),
-    // ),
   ];
 }

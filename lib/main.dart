@@ -41,8 +41,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => QuizProvider()),
         ChangeNotifierProvider(create: (context) => BalloonProvider()),
         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
-        ChangeNotifierProvider(create: (context) =>  AlphabetProvider()),
-        ChangeNotifierProvider(create: (context) =>    NumberProvider()),
+        ChangeNotifierProvider(create: (context) => AlphabetProvider()),
+        ChangeNotifierProvider(create: (context) => NumberProvider()),
       
         
       ],
