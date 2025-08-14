@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:tiwalire/common/widgets/header_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
-import 'package:tiwalire/feature_learn/providers/learn_data.dart';
+import 'package:tiwalire/constants/strings.dart';
+import 'package:tiwalire/feature_learn/data/learn_data.dart';
 import 'package:tiwalire/feature_learn/widgets/learning_card.dart';
 import 'package:tiwalire/feature_learn/widgets/progress_widget.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
@@ -23,7 +25,7 @@ class LearnScreen extends StatefulWidget {
 class _LearnScreenState extends State<LearnScreen> {
   void _showCongratsDialog() {
     final confettiController = ConfettiController(
-      duration: const Duration(seconds: 5),
+      duration: const Duration(seconds: 4),
     );
 
     confettiController.play();
@@ -32,7 +34,7 @@ class _LearnScreenState extends State<LearnScreen> {
       context: context,
       builder: (context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -54,7 +56,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: const [
-                    Icon(Icons.emoji_events, size: 60, color: Colors.orange),
+                    Icon(Icons.emoji_events, size: 60, color: AppColors.tertiary),
                     SizedBox(height: 10),
                     ImosysTextWidget(
                       text: "Congratulations!",
@@ -91,9 +93,9 @@ class _LearnScreenState extends State<LearnScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.orange[50],
+      backgroundColor:AppColors.scafordbgcolor,
       appBar: AppBar(
-        backgroundColor: Colors.orange[800],
+        backgroundColor: AppColors.tertiary,
         title: ImosysTextWidget(
           text: 'Time to Learn',
           style: GoogleFonts.lato(
@@ -129,86 +131,13 @@ class _LearnScreenState extends State<LearnScreen> {
               Column(
                 children: [
                   const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Color.alphaBlend(
-                        Colors.white.withAlpha(204),
-                        Colors.transparent,
-                      ),
-                      borderRadius: BorderRadius.circular(25),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color.alphaBlend(
-                            AppColors.primary.withAlpha(25),
-                            Colors.transparent,
-                          ),
-                          blurRadius: 10,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Icon(
-                          Icons.menu_book,
-                          color: AppColors.primary,
-                          size: 24,
-                        ),
-                        SizedBox(width: 8),
-                        ImosysTextWidget(
-                          text: 'Ready to Learn?',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ],
-                    ),
+                  HeaderWidget(
+                    icon: Icons.menu_book,
+                    iconColor: AppColors.primary,
+                    badgeText: Strings.readyTolearn,
+                    titleText: Strings.letsLearn,
+                    emoji: "📚",
                   ),
-                  const SizedBox(height: 32),
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: const TextStyle(
-                        fontSize: 48,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
-                        height: 1.1,
-                      ),
-                      children: [
-                        const TextSpan(text: "Let's Learn\nTogether! "),
-                        TextSpan(
-                          text: "📚",
-                          style: GoogleFonts.lato(
-                            textStyle: const TextStyle(fontSize: 48),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 32),
-                    child: ImosysTextWidget(
-                      text:
-                          'Explore fun subjects, play interactive games, and build amazing skills at your own pace',
-                      style: GoogleFonts.lato(
-                        textStyle: const TextStyle(
-                          fontSize: 20,
-                          color: AppColors.textSecondary,
-                          height: 1.4,
-                        ),
-                      ),
-                      align: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
                   const ProgressWidget(
                     progress: 80,
                     title: 'Your Learning Progress',
@@ -329,8 +258,7 @@ class _LearnScreenState extends State<LearnScreen> {
                     ),
                     const SizedBox(height: 12),
                     const ImosysTextWidget(
-                      text:
-                          "You're doing fantastic! Continue learning to unlock new achievements and rewards.",
+                      text:Strings.achieveText,
                       style: TextStyle(
                         fontSize: 16,
                         color: AppColors.textSecondary,

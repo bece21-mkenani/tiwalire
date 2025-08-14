@@ -13,23 +13,20 @@ void main() {
   runApp(
     ImosysAppWrapper(
       config: ImosysConfig(
-        defaultFontSize: 16.0, // Default text size
-        defaultFontColor: Colors.black, // Default text color
-        primaryColor: Colors.blue, // Primary theme color
+        defaultFontSize: 16.0, 
+        defaultFontColor: Colors.black,
+        primaryColor: Colors.blue, 
         defaultHorizontalPadding: 12.0,
         defaultVerticalPadding: 8.0,
         defaultHorizontalMargin: 20.0,
-        defaultVerticalMargin: 16.0,
-        defaultContainerRadius: 16.0,
-        primaryButtonBackgroundColor:
-            Colors.orange, // Primary button background color
-        primaryButtonTextColor: Colors.white, // Primary button text color
+        defaultVerticalMargin: 20.0,
+        defaultContainerRadius: 16.0, 
+        primaryButtonTextColor: Colors.white, 
       ),
-      child: MyApp(), // The root app widget
+      child: MyApp(), 
     ),
   );
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -42,9 +39,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => BalloonProvider()),
         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
         ChangeNotifierProvider(create: (context) => AlphabetProvider()),
-        ChangeNotifierProvider(create: (context) => NumberProvider()),
-      
-        
+        ChangeNotifierProvider(create: (context) => NumberProvider()),     
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

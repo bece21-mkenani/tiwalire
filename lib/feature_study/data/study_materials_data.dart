@@ -16,10 +16,16 @@ class StudyMaterialsData {
       image: AppImages.numImage,
     ),
     StudyMaterial(
-      title: "Shapes & Colors",
-      description: "Identify shapes and explore colors.",
+      title: "Shapes",
+      description: "Identify and explore shapes.",
       assetPath: "assets/pdfs/shape_colors.pdf",
-      image: AppImages.shapesImage,
+      image: AppImages.shap,
+    ),
+     StudyMaterial(
+      title: "Colors",
+      description: "Identify and explore colors.",
+      assetPath: "assets/pdfs/Colors.pdf",
+      image: AppImages.color,
     ),
   ];
 }

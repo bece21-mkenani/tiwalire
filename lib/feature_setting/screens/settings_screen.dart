@@ -88,16 +88,32 @@ class SettingsScreen extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: SwitchListTile(
-                        subtitle: const ImosysTextWidget(
-                          text: "Enable/disable app sounds",
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Center(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+
+                            children: [
+                              Icon(
+                                Icons.volume_up,
+                                color: Colors.orange,
+                                size: 40,
+                              ),
+
+                              const ImosysTextWidget(
+                                text: "Enable/disable app sounds",
+                                align: TextAlign.center,
+                              ),
+                              Switch(
+                                value: settingsProvider.soundEnabled,
+                                onChanged: (value) =>
+                                    settingsProvider.toggleSound(),
+                              ),
+                            ],
+                          ),
                         ),
-                        secondary: const Icon(
-                          Icons.volume_up,
-                          color: Colors.orange,
-                        ),
-                        value: settingsProvider.soundEnabled,
-                        onChanged: (value) => settingsProvider.toggleSound(),
                       ),
                     ),
                   ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_home/screens/home_page.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
 import 'package:tiwalire/feature_play/screens/play_screen.dart';
@@ -23,7 +24,7 @@ class MainWrapperState extends State<MainWrapper> {
 
   final List<Widget> _screens = [
     const HomeContent(),
-         LearnScreen(),
+    const LearnScreen(),
     const PlayScreen(),
     const StudyScreen(),
     const SettingsScreen(),
@@ -48,18 +49,24 @@ class MainWrapperState extends State<MainWrapper> {
         children: _screens,
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.orange[400],
+        backgroundColor: AppColors.alph,
         currentIndex: _currentIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.green[800],
-        unselectedItemColor: Colors.white,
+        selectedItemColor: AppColors.deepGreen,
+        unselectedItemColor: AppColors.white,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Learn'),
           BottomNavigationBarItem(icon: Icon(Icons.gamepad), label: 'Play'),
-          BottomNavigationBarItem(icon: Icon(Icons.bookmark_add), label: 'Study'),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'settings'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bookmark_add),
+            label: 'Study',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'settings',
+          ),
         ],
       ),
     );

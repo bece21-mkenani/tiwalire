@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:imosys_flutter_package/imosys_flutter_package.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 
 class DailyProgress extends StatelessWidget {
   final int completed;
@@ -13,6 +14,7 @@ class DailyProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final config = ImosysAppWrapper.of(context);
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -23,11 +25,12 @@ class DailyProgress extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.star, color: Colors.amber),
+          const Icon(Icons.star, color:AppColors.tertiary),
           const SizedBox(width: 8),
           ImosysTextWidget(
             text: 'Daily Goal: $completed/$total lessons completed!',
             align: TextAlign.center,
+            size:config.defaultFontSize ,
           ),
         ],
       ),

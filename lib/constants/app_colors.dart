@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Primary colors
   static const Color primary = Color(0xFF3B82F6); // Blue
-  static const Color secondary = Color(0xFFF59E0B); //orange  
+  static const Color secondary = Color(0xFFF59E0B); //orange
   static const Color tertiary = Color(0xFFEF6C00); //deep Orange
   static const Color accent = Color(0xFFA855F7);
   static const Color alph = Color(0xFFFF8F00);
   static const Color amber = Color(0xFFFFC107);
   static const Color black = Colors.black; // Lime
-  // Purple
+  static const Color scafordbgcolor = Color(0xFFFFF3E0);
+  static const Color deepGreen = Color(0xFF2E7D32);
+
 
   // Learning category colors
   static const Color alphabet = Color(0xFF3B82F6); // Blue

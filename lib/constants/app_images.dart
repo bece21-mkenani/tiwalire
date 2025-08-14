@@ -30,4 +30,7 @@ class AppImages {
   // numbering images
   static const String one = "assets/images/one.jpg";
   static const String two = "assets/images/two.jpg";
+  // study images
+  static const String shap = "assets/images/shap.jpg";
+  static const String color = "assets/images/colors.jpg";
 }

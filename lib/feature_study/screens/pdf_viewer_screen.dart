@@ -18,11 +18,11 @@ class PdfViewerScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: const Icon(Icons.arrow_back, color: AppColors.white),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: ImosysTextWidget(text: title, color: AppColors.white, size: 24),
-        backgroundColor: Colors.orange[800],
+        backgroundColor: AppColors.tertiary,
       ),
       body: SfPdfViewer.asset(pdfPath),
     );

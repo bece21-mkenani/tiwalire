@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
-import '../models/learning_category.dart';
+import 'package:tiwalire/feature_learn/models/learning_category.dart';
+
 
 class LearnData {
   static List<LearningCategory> categories = [
