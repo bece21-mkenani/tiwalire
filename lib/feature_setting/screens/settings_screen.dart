@@ -92,14 +92,14 @@ class SettingsScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Center(
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
 
                             children: [
                               Icon(
                                 Icons.volume_up,
                                 color: Colors.orange,
-                                size: 40,
+                                size: 30,
                               ),
 
                               const ImosysTextWidget(

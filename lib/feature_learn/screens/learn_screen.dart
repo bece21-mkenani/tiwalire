@@ -130,7 +130,6 @@ class _LearnScreenState extends State<LearnScreen> {
               // Header Section
               Column(
                 children: [
-                  const SizedBox(height: 20),
                   HeaderWidget(
                     icon: Icons.menu_book,
                     iconColor: AppColors.primary,
