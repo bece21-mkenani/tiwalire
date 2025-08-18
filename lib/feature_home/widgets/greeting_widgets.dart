@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/strings.dart';
 
 class GreetingWidget extends StatelessWidget {
@@ -15,16 +16,10 @@ class GreetingWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ImosysTextWidget(
-          text: 'Say hie to, $name!',
+          text: 'Welcome, $name!🐥',
           align: TextAlign.center,
-          color: Colors.green,
-          style: GoogleFonts.openSans(
-            textStyle: const TextStyle(
-              fontSize: 24,
-              color: Colors.green,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          color: AppColors.deepGreen,
+          size: 24,
         ),
         SizedBox(height: 10),
         ImosysTextWidget(

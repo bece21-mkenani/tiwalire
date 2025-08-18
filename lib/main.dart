@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/providers/app_data_provider.dart';
 import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
 import 'package:tiwalire/learn_tab/numbers/providers/number_provider.dart';
 import 'package:tiwalire/play_tab/animal_sounds/providers/quiz_provider.dart';
@@ -13,6 +15,9 @@ import 'package:tiwalire/feature_home/screens/splash_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await Hive.openBox('user_profile_box');
   runApp(
     ImosysAppWrapper(
       config: ImosysConfig(
@@ -44,6 +49,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
         ChangeNotifierProvider(create: (context) => AlphabetProvider()),
         ChangeNotifierProvider(create: (context) => NumberProvider()),
+        ChangeNotifierProvider(create: (context) => AppDataProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

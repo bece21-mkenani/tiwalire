@@ -10,17 +10,17 @@ import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
 import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/utilities/user_profile.dart';
 
 class HomeContent extends StatelessWidget {
   const HomeContent({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final config = ImosysAppWrapper.of(context);
 
-  final config = ImosysAppWrapper.of(context);
-  
     return Scaffold(
-      backgroundColor:AppColors.scafordbgcolor,
+      backgroundColor: AppColors.scafordbgcolor,
       appBar: AppBar(
         backgroundColor: AppColors.tertiary,
         title: ImosysTextWidget(
@@ -50,7 +50,7 @@ class HomeContent extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const GreetingWidget(name: 'Tiwalire'),
+            GreetingWidget(name: UserProfile.name),
             const SizedBox(height: 25),
             NativeAutoCarousel(
               imagePaths: [
@@ -59,7 +59,7 @@ class HomeContent extends StatelessWidget {
                 AppImages.image2,
               ],
             ),
-             SizedBox(height: config.defaultVerticalMargin),
+            SizedBox(height: config.defaultVerticalMargin),
             Expanded(
               child: GridView.count(
                 crossAxisCount: 3,

@@ -43,10 +43,17 @@ class MainWrapperState extends State<MainWrapper> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PageView(
-        controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: _screens,
+      resizeToAvoidBottomInset:false,
+      body: SizedBox(
+        height:
+            MediaQuery.of(context).size.height -
+            MediaQuery.of(context).padding.bottom -
+            kBottomNavigationBarHeight,
+        child: PageView(
+          controller: _pageController,
+          physics: const NeverScrollableScrollPhysics(),
+          children: _screens,
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: AppColors.alph,

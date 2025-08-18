@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
-import 'package:tiwalire/common/widgets/header_widget.dart';
+import 'package:tiwalire/back_end/widgets/header_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/strings.dart';
 import 'package:tiwalire/feature_study/data/study_materials_data.dart';
