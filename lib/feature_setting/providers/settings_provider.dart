@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/providers/app_data_provider.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
@@ -129,6 +131,11 @@ class SettingsProvider with ChangeNotifier {
             TextButton(
               onPressed: () {
                 // Implement reset logic
+                final appDataProvider = Provider.of<AppDataProvider>(
+                  context,
+                  listen: false,
+                );
+                appDataProvider.resetDailyProgress();
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

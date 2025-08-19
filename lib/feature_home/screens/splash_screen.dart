@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:imosys_flutter_package/functions/dialogs.dart';
+import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
@@ -47,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _saveAndNavigate() async {
-     FocusManager.instance.primaryFocus?.unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     final name = _nameController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -66,15 +68,12 @@ class _SplashScreenState extends State<SplashScreen>
       );
       return;
     }
-    showDialog(
+    ImosysDialogs.loadingWithMessage(
       context: context,
-      barrierDismissible: false,
-      builder: (context) => PopScope(
-        canPop: false,
-        child: Center(
-          child: CircularProgressIndicator(color: AppColors.deepGreen),
-        ),
-      ),
+      message: "Please wait...",
+      circularProgressColor:AppColors.deepGreen,
+      dialogMessageColor: AppColors.deepGreen,
+      
     );
     try {
       await Future.delayed(const Duration(milliseconds: 4000));

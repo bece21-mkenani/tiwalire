@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+
 class UserProfile {
   static Box get _box => Hive.box('user_profile_box');
   static String get name => _box.get('child_name', defaultValue: 'Friend');

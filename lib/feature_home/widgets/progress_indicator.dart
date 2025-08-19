@@ -3,13 +3,12 @@ import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 
 class DailyProgress extends StatelessWidget {
-  final int completed;
-  final int total;
+  final String completed;
+
 
   const DailyProgress({
     super.key,
     required this.completed,
-    required this.total,
   });
 
   @override
@@ -28,7 +27,7 @@ class DailyProgress extends StatelessWidget {
           const Icon(Icons.star, color:AppColors.tertiary),
           const SizedBox(width: 8),
           ImosysTextWidget(
-            text: 'Daily Goal: $completed/$total lessons completed!',
+            text: 'Daily Goal: $completed lessons completed!',
             align: TextAlign.center,
             size:config.defaultFontSize ,
           ),

@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/adapters/app_data_adapter.dart';
+import 'package:tiwalire/back_end/adapters/user_adapter.dart';
+import 'package:tiwalire/back_end/models/app_model.dart';
+import 'package:tiwalire/back_end/models/user_model.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
 import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
 import 'package:tiwalire/learn_tab/numbers/providers/number_provider.dart';
@@ -18,6 +22,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('user_profile_box');
+  Hive.registerAdapter(UserAdapter());
+  Hive.registerAdapter(AppDataAdapter());
+  await Hive.openBox<User>('users');
+  await Hive.openBox<AppData>('appData');
   runApp(
     ImosysAppWrapper(
       config: ImosysConfig(

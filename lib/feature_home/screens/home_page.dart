@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
+import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/providers/app_data_provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/constants/strings.dart';
@@ -18,6 +20,7 @@ class HomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final config = ImosysAppWrapper.of(context);
+    final appData = Provider.of<AppDataProvider>(context, listen: true);
 
     return Scaffold(
       backgroundColor: AppColors.scafordbgcolor,
@@ -97,7 +100,7 @@ class HomeContent extends StatelessWidget {
                 ],
               ),
             ),
-            const DailyProgress(completed: 2, total: 5),
+            DailyProgress(completed: appData.dailyTargetText),
           ],
         ),
       ),

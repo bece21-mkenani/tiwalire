@@ -3,13 +3,15 @@ import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 
 class ProgressWidget extends StatelessWidget {
-  final double progress;
+  final String progressPercent;
   final String title;
+  final double progress;
 
   const ProgressWidget({
     super.key,
-    required this.progress,
+    required this.progressPercent,
     this.title = 'Overall Progress',
+    required this.progress
   });
 
   @override
@@ -47,7 +49,7 @@ class ProgressWidget extends StatelessWidget {
                   const Icon(Icons.star, color: AppColors.secondary, size: 20),
                   const SizedBox(width: 4),
                   ImosysTextWidget(
-                    text: '${progress.toInt()}%',
+                    text: progressPercent ,
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -62,7 +64,7 @@ class ProgressWidget extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: LinearProgressIndicator(
-              value: progress / 100,
+              value: progress,
               backgroundColor: AppColors.muted,
               valueColor: const AlwaysStoppedAnimation<Color>(
                 AppColors.primary,

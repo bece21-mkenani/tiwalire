@@ -4,7 +4,7 @@ import 'package:tiwalire/back_end/models/app_model.dart';
 
 class AppDataAdapter extends TypeAdapter<AppData> {
   @override
-  final int typeId = 1; // Must match @HiveType(typeId: 1) in your model
+  final int typeId = 1; 
 
   @override
   AppData read(BinaryReader reader) {

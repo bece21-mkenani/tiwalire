@@ -19,4 +19,5 @@ class HiveStorage {
 
   static Box<User> get usersBox => Hive.box<User>('users');
   static Box<AppData> get appDataBox => Hive.box<AppData>('appData');
+  
 }

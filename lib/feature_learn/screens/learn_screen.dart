@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/providers/app_data_provider.dart';
 import 'package:tiwalire/back_end/widgets/header_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/strings.dart';
@@ -14,8 +16,10 @@ import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
 import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
 import 'package:confetti/confetti.dart';
+import 'package:tiwalire/utilities/app_tills.dart';
 
 class LearnScreen extends StatefulWidget {
+  @override
   const LearnScreen({super.key});
 
   @override
@@ -56,7 +60,11 @@ class _LearnScreenState extends State<LearnScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: const [
-                    Icon(Icons.emoji_events, size: 60, color: AppColors.tertiary),
+                    Icon(
+                      Icons.emoji_events,
+                      size: 60,
+                      color: AppColors.tertiary,
+                    ),
                     SizedBox(height: 10),
                     ImosysTextWidget(
                       text: "Congratulations!",
@@ -92,8 +100,9 @@ class _LearnScreenState extends State<LearnScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appData = Provider.of<AppDataProvider>(context);
     return Scaffold(
-      backgroundColor:AppColors.scafordbgcolor,
+      backgroundColor: AppColors.scafordbgcolor,
       appBar: AppBar(
         backgroundColor: AppColors.tertiary,
         title: ImosysTextWidget(
@@ -128,6 +137,10 @@ class _LearnScreenState extends State<LearnScreen> {
           child: Column(
             children: [
               // Header Section
+              FloatingActionButton(
+                onPressed:()=> AppUtils.completeGame(context),
+                child: const Text('Complete'),
+              ),
               Column(
                 children: [
                   HeaderWidget(
@@ -137,9 +150,10 @@ class _LearnScreenState extends State<LearnScreen> {
                     titleText: Strings.letsLearn,
                     emoji: "📚",
                   ),
-                  const ProgressWidget(
-                    progress: 80,
+                  ProgressWidget(
+                    progressPercent: appData.progressPercentage,
                     title: 'Your Learning Progress',
+                    progress: appData.progress,
                   ),
                   const SizedBox(height: 40),
                 ],
@@ -257,7 +271,7 @@ class _LearnScreenState extends State<LearnScreen> {
                     ),
                     const SizedBox(height: 12),
                     const ImosysTextWidget(
-                      text:Strings.achieveText,
+                      text: Strings.achieveText,
                       style: TextStyle(
                         fontSize: 16,
                         color: AppColors.textSecondary,
@@ -326,3 +340,4 @@ class _LearnScreenState extends State<LearnScreen> {
     );
   }
 }
+
