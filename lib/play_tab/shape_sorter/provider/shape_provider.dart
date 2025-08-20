@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 
 class ShapeSorterProvider with ChangeNotifier {
+
   final AudioPlayer _backgroundPlayer = AudioPlayer();
   final AudioPlayer _sfxPlayer = AudioPlayer();
   bool _isSoundOn = true;

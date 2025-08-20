@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
+import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
@@ -10,16 +12,31 @@ import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 class SettingsProvider with ChangeNotifier {
   bool _soundEnabled = true;
   String _language = 'English';
-  Profile _currentProfile = Profile(
-    name: 'Mphatso',
-    avatarPath: AppImages.avatar1,
-    age: 8,
-    grade: 'Grade 3',
-  );
+  Profile _currentProfile;
+  final Box<Profile> _profilesBox = Hive.box<Profile>('profiles_box');
+  SettingsProvider()
+    : _currentProfile = Profile(
+        name: 'Mphatso',
+        avatarPath: AppImages.avatar1,
+        age: 8,
+        grade: 'Grade 3',
+      )
+  {
+    _initializeProfiles();
+  }
 
   bool get soundEnabled => _soundEnabled;
   String get language => _language;
   Profile get currentProfile => _currentProfile;
+  List<Profile> get profiles => _profilesBox.values.toList();
+
+  void _initializeProfiles() {
+    if (_profilesBox.isEmpty) {
+      _profilesBox.put('Mphatso', _currentProfile);
+    } else {
+      _currentProfile = _profilesBox.values.first;
+    }
+  }
 
   void toggleSound() {
     _soundEnabled = !_soundEnabled;
@@ -33,6 +50,16 @@ class SettingsProvider with ChangeNotifier {
 
   void updateProfile(Profile newProfile) {
     _currentProfile = newProfile;
+    notifyListeners();
+  }
+
+  Future<void> addProfile(Profile profile) async {
+    await _profilesBox.put(profile.name, profile);
+    notifyListeners();
+  }
+
+  Future<void> removeProfile(String profileName) async {
+    await _profilesBox.delete(profileName);
     notifyListeners();
   }
 
@@ -113,15 +140,17 @@ class SettingsProvider with ChangeNotifier {
       builder: (context) {
         return AlertDialog(
           title: ImosysTextWidget(
-            text: 'Reset Progress',
+            text: 'Reset Progress?',
             style: GoogleFonts.roboto(
               fontSize: 20,
               fontWeight: FontWeight.bold,
+              color: Colors.red,
             ),
           ),
           content: const ImosysTextWidget(
             text:
                 'Are you sure you want to reset all progress? This cannot be undone.',
+            color: AppColors.deepGreen,
           ),
           actions: [
             TextButton(
@@ -130,7 +159,6 @@ class SettingsProvider with ChangeNotifier {
             ),
             TextButton(
               onPressed: () {
-                // Implement reset logic
                 final appDataProvider = Provider.of<AppDataProvider>(
                   context,
                   listen: false,
@@ -153,7 +181,7 @@ class SettingsProvider with ChangeNotifier {
                 );
               },
               child: const ImosysTextWidget(
-                text: 'Reset',
+                text: 'Yes',
                 style: TextStyle(color: Colors.red),
               ),
             ),

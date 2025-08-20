@@ -14,6 +14,7 @@ class AppData {
   @HiveField(3)
   double progress = 0.0; 
   // date time
-  @HiveField(4) // ← Add this field
-  DateTime? lastResetDate;  
+  @HiveField(4)
+  DateTime? lastResetDate; 
+   
 }

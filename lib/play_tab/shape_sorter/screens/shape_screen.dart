@@ -42,6 +42,7 @@ class _ShapeSorterScreenState extends State<ShapeSorterScreen> {
       Colors.green,
       Colors.yellow,
       Colors.purple,
+      Colors.orange,
     ];
 
     _targetShape = ShapeData(
@@ -51,7 +52,7 @@ class _ShapeSorterScreenState extends State<ShapeSorterScreen> {
 
     // Generate 5 random shapes including the target
     _shapesInContainer = [];
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 6; i++) {
       final randomShape = allShapes[_random.nextInt(allShapes.length)];
       final randomColor = colors[_random.nextInt(colors.length)];
       _shapesInContainer.add(ShapeData(shape: randomShape, color: randomColor));
@@ -109,116 +110,114 @@ class _ShapeSorterScreenState extends State<ShapeSorterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        await context.read<ShapeSorterProvider>().stopSound();
-        return true;
-      },
-      child: Scaffold(
-        backgroundColor: Colors.orange[50],
-        appBar: AppBar(
-          backgroundColor: Colors.orange[800],
-          title: ImosysTextWidget(
-            text: 'Shape Sorter',
-            color: AppColors.white,
-            size: 24,
-          ),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          actions: [
+    return Scaffold(
+      backgroundColor: Colors.orange[50],
+      appBar: AppBar(
+        backgroundColor: Colors.orange[800],
+        title: ImosysTextWidget(
+          text: 'Shape Sorter',
+          color: AppColors.white,
+          size: 24,
+        ),
+        leading: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
             Consumer<ShapeSorterProvider>(
               builder: (context, provider, _) => IconButton(
-                icon: Icon(
-                  provider.isSoundOn ? Icons.volume_up : Icons.volume_off,
-                  color: Colors.white,
-                ),
-                onPressed: provider.toggleSound,
+                icon: Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  provider.toggleSound();
+                },
               ),
             ),
           ],
         ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ImosysTextWidget(
-                text: 'Matches: $_successCount/$_attempts',
-                size: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.green[600],
+        actions: [
+          Consumer<ShapeSorterProvider>(
+            builder: (context, provider, _) => IconButton(
+              icon: Icon(
+                provider.isSoundOn ? Icons.volume_up : Icons.volume_off,
+                color: Colors.white,
               ),
-              const SizedBox(height: 20),
-
-              // Target shape to match
-              ImosysTextWidget(text: 'Match this shape:', size: 18),
-              const SizedBox(height: 10),
-              ShapeWidget(shapeData: _targetShape, size: 80, isTarget: true),
-
-              const SizedBox(height: 30),
-              // Instruction
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.orange[100],
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: ImosysTextWidget(
-                  text: 'Drag the matching shape to the bottom',
-                  size: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.orange[800],
-                ),
-              ),
-
-              const SizedBox(height: 30),
-              // Shape container
-              Container(
-                width: 320,
-                height: 320,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 10,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-                child: _gameActive
-                    ? Stack(
-                        alignment: Alignment.center,
-                        children: _shapesInContainer
-                            .map(
-                              (shapeData) => DraggableShape(
-                                shapeData: shapeData,
-                                targetShape: _targetShape,
-                                onMatch: _handleShapeMatch,
-                                random: _random,
-                                key: ValueKey(shapeData.hashCode),
-                              ),
-                            )
-                            .toList(),
-                      )
-                    : Center(
-                        child: CircularProgressIndicator(
-                          color: Colors.orange[800],
-                        ),
-                      ),
-              ),
-            ],
+              onPressed: provider.toggleSound,
+            ),
           ),
+        ],
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ImosysTextWidget(
+              text: 'Matches: $_successCount/$_attempts',
+              size: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.green[600],
+            ),
+            const SizedBox(height: 20),
+
+            // Target shape to match
+            ImosysTextWidget(text: 'Match this shape:', size: 18),
+            const SizedBox(height: 10),
+            ShapeWidget(shapeData: _targetShape, size: 80, isTarget: true),
+
+            const SizedBox(height: 30),
+            // Instruction
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.orange[100],
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: ImosysTextWidget(
+                text: 'Drag the matching shape to the bottom',
+                size: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.orange[800],
+              ),
+            ),
+
+            const SizedBox(height: 30),
+            // Shape container
+            Container(
+              width: 320,
+              height: 320,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 10,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              child: _gameActive
+                  ? Stack(
+                      alignment: Alignment.center,
+                      children: _shapesInContainer
+                          .map(
+                            (shapeData) => DraggableShape(
+                              shapeData: shapeData,
+                              targetShape: _targetShape,
+                              onMatch: _handleShapeMatch,
+                              random: _random,
+                              key: ValueKey(shapeData.hashCode),
+                            ),
+                          )
+                          .toList(),
+                    )
+                  : Center(
+                      child: CircularProgressIndicator(
+                        color: Colors.orange[800],
+                      ),
+                    ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
-
-
-

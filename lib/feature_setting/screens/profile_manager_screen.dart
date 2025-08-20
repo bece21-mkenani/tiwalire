@@ -4,33 +4,27 @@ import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:imosys_flutter_package/widgets/imosys_button.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
+import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
 import 'package:tiwalire/feature_setting/widgets/profile_card.dart';
 
 class ProfileManagerScreen extends StatelessWidget {
-  ProfileManagerScreen({super.key});
-
-  final List<Profile> profiles = [
-    Profile(
-      name: 'Kenani',
-      avatarPath: 'assets/avatars/avatar1.jpg',
-      age: 8,
-      grade: 'Grade 3',
-    ),
-  ];
+  const ProfileManagerScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
     final config = ImosysAppWrapper.of(context);
+    final profiles = settingsProvider.profiles;
+
     return Scaffold(
       backgroundColor: Colors.orange[50],
       appBar: AppBar(
         backgroundColor: Colors.orange[800],
         title: const ImosysTextWidget(
           text: 'Manage Profiles',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: AppColors.white),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -45,17 +39,16 @@ class ProfileManagerScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              // Current Profile Header
               Container(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
                     const ImosysTextWidget(
-                      text: 'Current Profile',
+                      text: 'CURRENT PROFILE',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.green,
+                        color: AppColors.deepGreen,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -68,10 +61,8 @@ class ProfileManagerScreen extends StatelessWidget {
                 ),
               ),
 
-              // Divider
               const Divider(height: 20, thickness: 2),
 
-              // Other Profiles
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.all(16),
@@ -84,19 +75,20 @@ class ProfileManagerScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     ...profiles
                         .where(
                           (p) => p.name != settingsProvider.currentProfile.name,
                         )
-                        .map((profile) {
-                          return ProfileCard(
+                        .map(
+                          (profile) => ProfileCard(
                             profile: profile,
                             onTap: () =>
                                 settingsProvider.updateProfile(profile),
-                          );
-                        }),
+                            showDeleteButton: true,
+                          ),
+                        ),
 
-                    // Add Profile Button
                     const SizedBox(height: 20),
                     Card(
                       elevation: 4,
@@ -113,7 +105,11 @@ class ProfileManagerScreen extends StatelessWidget {
                             color: Colors.green,
                           ),
                         ),
-                        onTap: () => _showAddProfileDialog(context, config),
+                        onTap: () => _showAddProfileDialog(
+                          context,
+                          config,
+                          settingsProvider,
+                        ),
                       ),
                     ),
                   ],
@@ -126,13 +122,21 @@ class ProfileManagerScreen extends StatelessWidget {
     );
   }
 
-  void _showAddProfileDialog(BuildContext context, ImosysConfig config) {
+  void _showAddProfileDialog(
+    BuildContext context,
+    ImosysConfig config,
+    SettingsProvider settingsProvider,
+  ) {
+    final nameController = TextEditingController();
+    final ageController = TextEditingController();
+    final gradeController = TextEditingController();
+
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: ImosysTextWidget(
-            text: 'Add New Profile',
+            text: 'ADD NEW PROFILE',
             style: GoogleFonts.lato(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -145,51 +149,70 @@ class ProfileManagerScreen extends StatelessWidget {
               ImosysTextField(
                 hint: 'Enter Name',
                 hintFontColor: Colors.grey,
-                controller: TextEditingController(),
-                inputType: TextInputType.number,
+                controller: nameController,
+                inputType: TextInputType.text,
               ),
+              SizedBox(height: config.defaultVerticalMargin),
+              ImosysTextField(
+                hint: 'Enter Grade e.g Grade B',
+                hintFontColor: Colors.grey,
+                controller: gradeController,
+                inputType: TextInputType.text,
+              ),
+
               SizedBox(height: config.defaultVerticalMargin),
               ImosysTextField(
                 hint: 'Enter Age',
                 hintFontColor: Colors.grey,
-                controller: TextEditingController(),
+                controller: ageController,
                 inputType: TextInputType.number,
-              ),
-             SizedBox(height: config.defaultVerticalMargin),
-              ImosysTextField(
-                hint: 'Enter Grade',
-                hintFontColor: Colors.grey,
-                controller: TextEditingController(),
-                inputType: TextInputType.text,
               ),
             ],
           ),
           actions: [
-            ImosysButton(
-              onTap: () => Navigator.pop(context),
-              text: "Cancel",
-              color: Colors.transparent,
-            ),
-            TextButton(
-              onPressed: () {
-                // Add profile logic
-                Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    duration: Duration(seconds: 2),
-                    backgroundColor: Colors.green,
-                    content: ImosysTextWidget(
-                      text: 'Profile added!',
-                      align: TextAlign.center,
-                      style: GoogleFonts.lato(
-                        color: Colors.white,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                );
-              },
-              child: const ImosysTextWidget(text: 'Add'),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ImosysButton(
+                  onTap: () => Navigator.pop(context),
+                  text: "Cancel",
+                  textColor: AppColors.black,
+                ),
+                const SizedBox(width: 12), // Add spacing between buttons
+                TextButton(
+                  onPressed: () async {
+                    if (nameController.text.isNotEmpty) {
+                      final newProfile = Profile(
+                        name: nameController.text,
+                        avatarPath: AppImages.avatar1,
+                        age: int.tryParse(ageController.text) ?? 8,
+                        grade: gradeController.text.isNotEmpty
+                            ? gradeController.text
+                            : 'Grade 3',
+                      );
+
+                      await settingsProvider.addProfile(newProfile);
+                      Navigator.pop(context);
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          duration: const Duration(seconds: 2),
+                          backgroundColor: Colors.green,
+                          content: ImosysTextWidget(
+                            text: 'Profile added successfully!',
+                            align: TextAlign.center,
+                            style: GoogleFonts.lato(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                  child: const ImosysTextWidget(text: 'Add',color: AppColors.deepGreen,),
+                ),
+              ],
             ),
           ],
         );
