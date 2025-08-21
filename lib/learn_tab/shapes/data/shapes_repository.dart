@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:tiwalire/learn_tab/shapes/models/shape_model.dart';
 
+class ShapeProvider extends ChangeNotifier {
 
-class ShapesRepository {
-  static List<ShapeModel> getShapes() {
-    return [
+  final List<ShapeModel> _shapes = [
       ShapeModel(
         name: 'Circle',
         svgPath: 'M50,0 A50,50 0 1,1 50,100 A50,50 0 1,1 50,0 Z',
@@ -40,6 +40,43 @@ class ShapesRepository {
         svgPath: 'M25,0 L75,0 L100,50 L75,100 L25,100 L0,50 Z',
         color: Colors.teal,
       ),
-    ];
+  ];
+
+  late int _currentIndex;
+  final Box _progressBox = Hive.box('progressBox');
+  final String _progressKey = 'shapes_progress';  
+
+  
+  ShapeProvider() {
+    _currentIndex = _progressBox.get(_progressKey, defaultValue: 0);
+  }
+
+  ShapeModel get currentShape => _shapes[_currentIndex];
+  int get currentIndex => _currentIndex;
+  int get totalShapes => _shapes.length;
+
+ 
+  bool get isLastShape => _currentIndex == _shapes.length - 1;
+
+
+  void nextShape() {
+    if (_currentIndex < _shapes.length - 1) {
+      _currentIndex++;
+      _progressBox.put(_progressKey, _currentIndex);
+      notifyListeners();
+    }
+  }
+
+  void previousShape() {
+    if (_currentIndex > 0) {
+      _currentIndex--;
+      _progressBox.put(_progressKey, _currentIndex);
+      notifyListeners();
+    }
   }
 }
+
+
+
+
+

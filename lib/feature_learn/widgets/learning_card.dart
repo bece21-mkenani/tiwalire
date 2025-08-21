@@ -7,8 +7,16 @@ import '../models/learning_category.dart';
 class LearningCard extends StatefulWidget {
   final LearningCategory category;
   final VoidCallback? onTap;
+  final int progress;
+  final int totalItems;
 
-  const LearningCard({super.key, required this.category, this.onTap});
+  const LearningCard({
+    super.key,
+    required this.category,
+    this.onTap,
+    this.progress = 0,
+    this.totalItems = 1,
+  });
 
   @override
   // ignore: library_private_types_in_public_api
@@ -19,6 +27,13 @@ class _LearningCardState extends State<LearningCard>
     with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    final double progressPercent = widget.totalItems > 0
+        ? (widget.progress + 1) / widget.totalItems
+        : 0;
+    final String progressText = widget.totalItems > 0
+        ? '${widget.progress + 1}/${widget.totalItems}'
+        : '';
+
     return GestureDetector(
       onTap: widget.onTap,
       child: Container(
@@ -38,28 +53,28 @@ class _LearningCardState extends State<LearningCard>
         child: Column(
           children: [
             // Progress indicator
-              Container(
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.muted,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(24),
-                    topRight: Radius.circular(24),
-                  ),
+            Container(
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.muted,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(24),
+                  topRight: Radius.circular(24),
                 ),
-                child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: widget.category.color,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(24),
-                        topRight: Radius.circular(24),
-                      ),
+              ),
+              child: FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: widget.category.color,
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(24),
+                      topRight: Radius.circular(24),
                     ),
                   ),
                 ),
               ),
+            ),
 
             Expanded(
               child: Padding(
@@ -76,10 +91,7 @@ class _LearningCardState extends State<LearningCard>
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              // ignore: deprecated_member_use
-                              color: widget.category.color
-                                  // ignore: deprecated_member_use
-                                  .withOpacity(0.3),
+                              color: widget.category.color.withOpacity(0.3),
                               blurRadius: 15,
                               offset: const Offset(0, 5),
                             ),
@@ -164,6 +176,26 @@ class _LearningCardState extends State<LearningCard>
                               ),
                             ),
                           ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                        child: Column(
+                          children: [
+                            LinearProgressIndicator(
+                              value: progressPercent,
+                              backgroundColor: Colors.grey[300],
+                              color: widget.category.color,
+                              minHeight: 6,
+                            ),
+                            const SizedBox(height: 4),
+                            ImosysTextWidget(
+                              text: 'Progress: $progressText',
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
+                          ],
                         ),
                       ),
                     ],

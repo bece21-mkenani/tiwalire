@@ -26,6 +26,8 @@ void main() async {
   await Hive.openBox<AppData>('appData');
   Hive.registerAdapter(ProfileAdapter());
   await Hive.openBox<Profile>('profiles_box');
+  await Hive.initFlutter();
+  await Hive.openBox('progressBox');
 
   runApp(
     ImosysAppWrapper(

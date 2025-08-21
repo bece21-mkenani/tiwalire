@@ -15,8 +15,8 @@ import 'package:tiwalire/learn_tab/alphabet/screens/alphabet_screen.dart';
 import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
 import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:confetti/confetti.dart';
-import 'package:tiwalire/utilities/app_tills.dart';
 
 class LearnScreen extends StatefulWidget {
   @override
@@ -101,6 +101,7 @@ class _LearnScreenState extends State<LearnScreen> {
   @override
   Widget build(BuildContext context) {
     final appData = Provider.of<AppDataProvider>(context);
+
     return Scaffold(
       backgroundColor: AppColors.scafordbgcolor,
       appBar: AppBar(
@@ -137,10 +138,6 @@ class _LearnScreenState extends State<LearnScreen> {
           child: Column(
             children: [
               // Header Section
-              FloatingActionButton(
-                onPressed:()=> AppUtils.completeGame(context),
-                child: const Text('Complete'),
-              ),
               Column(
                 children: [
                   HeaderWidget(
@@ -158,52 +155,77 @@ class _LearnScreenState extends State<LearnScreen> {
                   const SizedBox(height: 40),
                 ],
               ),
-
-              // Categories Grid
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: MediaQuery.of(context).size.width < 600
-                      ? 1
-                      : 3,
-                  childAspectRatio: 0.8,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                ),
-                itemCount: LearnData.categories.length,
-                itemBuilder: (context, index) {
-                  return LearningCard(
-                    category: LearnData.categories[index],
-                    onTap: () {
-                      if (LearnData.categories[index].id == 'alphabet') {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => AlphabetScreen()),
-                        );
-                      } else if (LearnData.categories[index].id == 'numbers') {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => NumberScreen()),
-                        );
-                      } else if (LearnData.categories[index].id == 'shapes') {
-                        final allShapes = ShapesRepository.getShapes();
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ShapesColorsScreen(
-                              shapes: allShapes,
-                              initialIndex: index,
-                            ),
-                          ),
-                        );
+              ValueListenableBuilder(
+                valueListenable: Hive.box('progressBox').listenable(),
+                builder: (context, box, widget) {
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: MediaQuery.of(context).size.width < 600
+                          ? 1
+                          : 3,
+                      childAspectRatio: 0.79,
+                      crossAxisSpacing: 8,
+                      mainAxisSpacing: 8,
+                    ),
+                    itemCount: LearnData.categories.length,
+                    itemBuilder: (context, index) {
+                      final category = LearnData.categories[index];
+                      final progress = box.get(
+                        '${category.id}_progress',
+                        defaultValue: 0,
+                      );
+                      int totalItems;
+                      switch (category.id) {
+                        case 'alphabet':
+                          totalItems = 26;
+                          break;
+                        case 'numbers':
+                          totalItems = 10;
+                          break;
+                        case 'shapes':
+                          totalItems = 7;
+                          break;
+                        default:
+                          totalItems = 1;
                       }
+                      return LearningCard(
+                        category: category,
+                        progress: progress, //progress
+                        totalItems: totalItems, //Pass total
+                        onTap: () {
+                          if (LearnData.categories[index].id == 'alphabet') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => AlphabetScreen(),
+                              ),
+                            );
+                          } else if (LearnData.categories[index].id ==
+                              'numbers') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => NumberScreen()),
+                            );
+                          } else if (LearnData.categories[index].id ==
+                              'shapes') {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChangeNotifierProvider(
+                                  create: (_) => ShapeProvider(),
+                                  child: const ShapesColorsScreen(),
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                      );
                     },
                   );
                 },
               ),
-
-              // Achievements Section
               const SizedBox(height: 40),
               Container(
                 padding: const EdgeInsets.all(32),
@@ -340,4 +362,3 @@ class _LearnScreenState extends State<LearnScreen> {
     );
   }
 }
-

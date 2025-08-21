@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
+import 'package:tiwalire/utilities/app_tills.dart';
 import '../providers/number_provider.dart';
 import '../widgets/number_card.dart';
-
 
 class NumberScreen extends StatelessWidget {
   const NumberScreen({super.key});
@@ -19,8 +19,8 @@ class NumberScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.orange[50],
       appBar: AppBar(
-        title: ImosysTextWidget(text: 
-          "Number Learning",
+        title: ImosysTextWidget(
+          text: "Number Learning",
           size: 24,
           color: AppColors.white,
         ),
@@ -40,24 +40,43 @@ class NumberScreen extends StatelessWidget {
               onTapSound: () => player.play(AssetSource(current.soundAsset)),
             ),
           ),
-          
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back, size: 40),
-                  onPressed: numberProvider.previousNumber,
-                  color: Colors.orange[800],
-                ),
-                IconButton(
-                  icon: const Icon(Icons.arrow_forward, size: 40),
-                  onPressed: numberProvider.nextNumber,
-                  color: Colors.orange[800],
-                ),
-              ],
-            ),
+            child:
+                numberProvider
+                    .isLastNumber 
+                ? SizedBox(
+                    width: double.infinity,
+                    child: FloatingActionButton(
+                      backgroundColor: AppColors.tertiary,
+                      foregroundColor: AppColors.white,
+                      onPressed: () {
+                        AppUtils.completeGame(context);
+                        Navigator.of(context).pop();
+                      },
+                      child: ImosysTextWidget(
+                        text: 'Complete',
+                        size: 18,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back, size: 40),
+                        onPressed: numberProvider.previousNumber,
+                        color: Colors.orange[800],
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.arrow_forward, size: 40),
+                        onPressed: numberProvider.nextNumber,
+                        color: Colors.orange[800],
+                      ),
+                    ],
+                  ),
           ),
         ],
       ),

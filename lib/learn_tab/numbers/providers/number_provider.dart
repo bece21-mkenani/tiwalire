@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import '../models/number_model.dart';
 
@@ -20,21 +21,24 @@ class NumberProvider extends ChangeNotifier {
     // Add more numbers here...
   ];
 
-  int _currentIndex = 0;
-  final Set<String> _learnedNumbers = {};
+ late int _currentIndex;
+  final Box _progressBox = Hive.box('progressBox');
+  final String _progressKey = 'numbers_progress';
 
-  NumberModel get currentNumber => _numbers[_currentIndex];
-
-  double get progress => _learnedNumbers.length / _numbers.length;
-
-  void markNumberAsLearned() {
-    _learnedNumbers.add(currentNumber.number);
-    notifyListeners();
+  NumberProvider() {
+    _currentIndex = _progressBox.get(_progressKey, defaultValue: 0);
   }
 
+  NumberModel get currentNumber => _numbers[_currentIndex];
+  int get currentIndex => _currentIndex;
+  int get totalNumbers => _numbers.length;
+
+  bool get isLastNumber => _currentIndex == _numbers.length - 1;
+  
   void nextNumber() {
     if (_currentIndex < _numbers.length - 1) {
       _currentIndex++;
+      _progressBox.put(_progressKey, _currentIndex);
       notifyListeners();
     }
   }
@@ -42,6 +46,7 @@ class NumberProvider extends ChangeNotifier {
   void previousNumber() {
     if (_currentIndex > 0) {
       _currentIndex--;
+      _progressBox.put(_progressKey, _currentIndex);
       notifyListeners();
     }
   }
