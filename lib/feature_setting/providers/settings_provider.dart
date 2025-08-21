@@ -8,6 +8,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/utilities/reset_helper.dart';
 
 class SettingsProvider with ChangeNotifier {
   bool _soundEnabled = true;
@@ -163,7 +164,9 @@ class SettingsProvider with ChangeNotifier {
                   context,
                   listen: false,
                 );
+                // resstting progress
                 appDataProvider.resetDailyProgress();
+                ProgressManager.resetAllProgress(context);
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(

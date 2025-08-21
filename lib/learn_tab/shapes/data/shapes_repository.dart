@@ -74,6 +74,12 @@ class ShapeProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+// Resetting  progress
+   void resetProgress() {
+    _currentIndex = 0;
+    _progressBox.put(_progressKey, 0); 
+    notifyListeners();
+  }
 }
 
 

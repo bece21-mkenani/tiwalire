@@ -50,4 +50,10 @@ class NumberProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+  // restting progree 
+    void resetProgress() {
+    _currentIndex = 0;
+    _progressBox.put(_progressKey, 0); 
+    notifyListeners();
+  }
 }

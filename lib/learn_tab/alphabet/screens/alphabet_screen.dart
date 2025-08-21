@@ -9,6 +9,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
 import 'package:tiwalire/learn_tab/alphabet/widgets/alphabet_card.dart';
 import 'package:tiwalire/learn_tab/alphabet/widgets/alphabet_tracing_canvas.dart';
+import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/utilities/app_tills.dart';
 
 class AlphabetScreen extends StatelessWidget {
@@ -60,19 +61,24 @@ class AlphabetScreen extends StatelessWidget {
           SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child:
-                alphabetProvider
-                    .isLastLetter 
+            child: alphabetProvider.isLastLetter
                 ? SizedBox(
                     width: double.infinity,
                     child: FloatingActionButton(
                       backgroundColor: AppColors.tertiary,
-                      foregroundColor:AppColors.white,
+                      foregroundColor: AppColors.white,
                       onPressed: () {
                         AppUtils.completeGame(context);
-                        Navigator.of(context).pop();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => NumberScreen()),
+                        );
                       },
-                      child: ImosysTextWidget(text: 'Complete',size: 18,color: AppColors.white,),
+                      child: ImosysTextWidget(
+                        text: 'Complete',
+                        size: 18,
+                        color: AppColors.white,
+                      ),
                     ),
                   )
                 : Row(

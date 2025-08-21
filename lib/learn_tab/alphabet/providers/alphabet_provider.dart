@@ -59,4 +59,10 @@ class AlphabetProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+ // Resetting
+  void resetProgress() {
+    _currentIndex = 0;
+    _progressBox.put(_progressKey, 0);
+    notifyListeners();
+  }
 }
