@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:provider/provider.dart';
-import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
+import 'package:tiwalire/back_end/providers/user_provider.dart'; 
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final profile = Provider.of<SettingsProvider>(context).currentProfile;
-
+    final activeUser = Provider.of<UserProvider>(context).activeUser;
+    if (activeUser == null) {
+      return const SizedBox.shrink(); 
+    }
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -23,7 +25,7 @@ class ProfileHeader extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 40,
-            backgroundImage: AssetImage(profile.avatarPath),
+            backgroundImage: AssetImage(activeUser.avatarPath), 
           ),
           const SizedBox(width: 20),
           Expanded(
@@ -31,7 +33,7 @@ class ProfileHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ImosysTextWidget(
-                  text: profile.name,
+                  text: activeUser.name,
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -40,7 +42,7 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 ImosysTextWidget(
-                  text: '${profile.age} years | ${profile.grade}',
+                  text: '${activeUser.age} years | ${activeUser.grade}', 
                   style: const TextStyle(
                     fontSize: 16,
                     color: Colors.white,

@@ -1,79 +1,72 @@
 import 'package:flutter/material.dart';
-import 'package:tiwalire/back_end/data/hive_storage.dart';
-import 'package:tiwalire/back_end/models/app_model.dart';
-
+import 'package:hive/hive.dart';
 class AppDataProvider with ChangeNotifier {
+  final String userId;
+  final Box _progressBox = Hive.box('progressBox');
+  
+  final int dailyTarget = 3;
 
-  AppData _appData = AppData();
-  AppDataProvider() {
-    _loadData();
+  AppDataProvider({required this.userId}) {
+    checkAndResetDailyProgress();
   }
 
-  AppData get appData => _appData;
-  String get progressPercentage =>
-      '${(_appData.progress * 100).toStringAsFixed(0)}%';
-  String get dailyTargetText =>
-      '${_appData.completedToday}/${_appData.dailyTarget}';
-  double get progress => _appData.progress;
-  // getter  for daily target
-  bool get isDailyTargetReached =>
-      _appData.completedToday >= _appData.dailyTarget;
-  // GETTER for the boolean
+  Map<dynamic, dynamic> _getUserProgressMap() {
+    return _progressBox.get(userId, defaultValue: {}) as Map;
+  }
 
-  Future<void> _loadData() async {
-    final appDataBox = HiveStorage.appDataBox;
-
-    // Load app data
-    if (appDataBox.isNotEmpty) {
-      _appData = appDataBox.getAt(0) ?? AppData();
-    } else {
-      await appDataBox.add(_appData);
-    }
-    // calling the auto reset method
-    await checkAndResetDailyProgress();
+  void _saveProgress(Map<dynamic, dynamic> userProgress) {
+    _progressBox.put(userId, userProgress);
     notifyListeners();
   }
 
-  Future<void> updateProgress(double progress) async {
-    final appDataBox = HiveStorage.appDataBox;
-    _appData.progress = progress.clamp(0.0, 1.0);
-    await appDataBox.putAt(0, _appData);
-    notifyListeners();
+  String get progressPercentage {
+    final userProgress = _getUserProgressMap();
+    final completed = userProgress['completedToday'] ?? 0;
+    final progress = (completed / dailyTarget).clamp(0.0, 1.0);
+    return '${(progress * 100).toStringAsFixed(0)}%';
+  }
+  
+  String get dailyTargetText {
+    final userProgress = _getUserProgressMap();
+    final completed = userProgress['completedToday'] ?? 0;
+    return '$completed/$dailyTarget';
+  }
+
+  double get progress {
+    final userProgress = _getUserProgressMap();
+    final completed = userProgress['completedToday'] ?? 0;
+    return (completed / dailyTarget).clamp(0.0, 1.0);
   }
 
   Future<void> incrementDailyCompleted() async {
-    if (_appData.completedToday >= _appData.dailyTarget) {
+    final userProgress = _getUserProgressMap();
+    var completed = userProgress['completedToday'] ?? 0;
+    if (completed >= dailyTarget) {
       return;
     }
-    final appDataBox = HiveStorage.appDataBox;
-    _appData.completedToday += 1;
-
-    // Calculate progres
-    _appData.progress = (_appData.completedToday / _appData.dailyTarget).clamp(
-      0.0,
-      1.0,
-    );
-    await appDataBox.putAt(0, _appData);
-    notifyListeners();
+    completed += 1;
+    userProgress['completedToday'] = completed;
+    
+    _saveProgress(userProgress);
   }
 
   Future<void> resetDailyProgress() async {
-    final appDataBox = HiveStorage.appDataBox;
-    // Reset to initial state
-    _appData.completedToday = 0;
-    _appData.progress = 0.0;
-
-    await appDataBox.putAt(0, _appData);
-    notifyListeners();
+    final userProgress = _getUserProgressMap();
+    userProgress['completedToday'] = 0;
+    _saveProgress(userProgress);
   }
+
   Future<void> checkAndResetDailyProgress() async {
-    final appDataBox = HiveStorage.appDataBox;
+    final userProgress = _getUserProgressMap();
+    final lastResetTimestamp = userProgress['lastResetTimestamp'] as int?;
     final today = DateTime.now();
-    if (_appData.lastResetDate == null ||
-        _appData.lastResetDate!.day != today.day) {
+    final lastResetDate = lastResetTimestamp != null
+        ? DateTime.fromMillisecondsSinceEpoch(lastResetTimestamp)
+        : null;
+    if (lastResetDate == null || lastResetDate.day != today.day) {
       await resetDailyProgress();
-      _appData.lastResetDate = today;
-      await appDataBox.putAt(0, _appData);
+      userProgress['lastResetTimestamp'] = today.millisecondsSinceEpoch;
+      _saveProgress(userProgress);
     }
   }
 }

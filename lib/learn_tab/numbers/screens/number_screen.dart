@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
-import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
-import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
 import 'package:tiwalire/utilities/app_tills.dart';
 import '../providers/number_provider.dart';
 import '../widgets/number_card.dart';
@@ -53,15 +51,7 @@ class NumberScreen extends StatelessWidget {
                       foregroundColor: AppColors.white,
                       onPressed: () {
                         AppUtils.completeGame(context);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ChangeNotifierProvider(
-                              create: (_) => ShapeProvider(),
-                              child: const ShapesColorsScreen(),
-                            ),
-                          ),
-                        );
+                        Navigator.of(context).pop();
                       },
                       child: ImosysTextWidget(
                         text: 'Complete',

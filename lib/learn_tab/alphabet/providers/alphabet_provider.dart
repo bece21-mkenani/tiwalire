@@ -1,10 +1,12 @@
-
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart'; 
+import 'package:hive/hive.dart';
 import 'package:tiwalire/learn_tab/alphabet/models/alphabet_model.dart';
 import 'package:tiwalire/constants/app_images.dart';
 
 class AlphabetProvider extends ChangeNotifier {
+
+  final String userId;
+
   final List<AlphabetModel> _alphabets = [
     AlphabetModel(
       letter: 'A',
@@ -18,51 +20,54 @@ class AlphabetProvider extends ChangeNotifier {
       imageAsset: AppImages.ball,
       soundAsset: 'alph_sound/b.mp3',
     ),
-    
+ 
   ];
 
   late int _currentIndex;
+  final Box _progressBox = Hive.box('progressBox');
+ 
+  final String _progressKey = 'alphabet';
 
-  // Getting the Hive box
-  final Box _progressBox = Hive.box('progressBox'); 
-
-  // Unique key for this lesson
-  final String _progressKey = 'alphabet_progress'; 
-
-  //MODIFIED CONSTRUCTOR
-  AlphabetProvider() {
-
-  // Reading the saved indiex from hive
-    _currentIndex = _progressBox.get(_progressKey, defaultValue: 0);
+ 
+  AlphabetProvider({required this.userId}) {
+  
+    final Map<dynamic, dynamic> userProgress = _progressBox.get(userId, defaultValue: {});
+    _currentIndex = userProgress[_progressKey] ?? 0;
   }
+
 
   List<AlphabetModel> get alphabets => _alphabets;
   int get currentIndex => _currentIndex;
   AlphabetModel get currentAlphabet => _alphabets[_currentIndex];
   int get totalAlphabets => _alphabets.length;
-
-  //checking if we are on the last letter
   bool get isLastLetter => _currentIndex == _alphabets.length - 1;
 
+  void _saveProgress() {
+    final Map<dynamic, dynamic> userProgress = _progressBox.get(userId, defaultValue: {});
+    userProgress[_progressKey] = _currentIndex;
+    _progressBox.put(userId, userProgress);
+  }
+
+  
   void nextLetter() {
     if (_currentIndex < _alphabets.length - 1) {
       _currentIndex++;
-      _progressBox.put(_progressKey, _currentIndex); // <-- Save to Hive
+      _saveProgress();
       notifyListeners();
     }
   }
- // saving to hive
+
   void previousLetter() {
     if (_currentIndex > 0) {
       _currentIndex--;
-      _progressBox.put(_progressKey, _currentIndex); 
+      _saveProgress();
       notifyListeners();
     }
   }
- // Resetting
+
   void resetProgress() {
     _currentIndex = 0;
-    _progressBox.put(_progressKey, 0);
+    _saveProgress();
     notifyListeners();
   }
 }

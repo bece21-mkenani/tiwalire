@@ -1,24 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tiwalire/back_end/providers/app_data_provider.dart';
+import 'package:tiwalire/back_end/providers/user_provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_home/screens/home_page.dart';
 import 'package:tiwalire/feature_learn/screens/learn_screen.dart';
 import 'package:tiwalire/feature_play/screens/play_screen.dart';
+import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 import 'package:tiwalire/feature_setting/screens/settings_screen.dart';
 import 'package:tiwalire/feature_study/screens/study_screen.dart';
 
-class MainWrapper extends StatefulWidget {
+// This widget remains the same. It decides which screen to show based on login status.
+class MainWrapper extends StatelessWidget {
   const MainWrapper({super.key});
 
-  // Public method for navigation
+  @override
+  Widget build(BuildContext context) {
+    final activeUser = Provider.of<UserProvider>(context).activeUser;
+
+    if (activeUser == null) {
+      return const ProfileManagerScreen();
+    }
+
+    return ChangeNotifierProvider(
+      create: (_) => AppDataProvider(userId: activeUser.id),
+      child: const AppShell(),
+    );
+  }
+}
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
+
   static void navigateTo(BuildContext context, int index) {
-    context.findAncestorStateOfType<MainWrapperState>()?.navigateToIndex(index);
+    context.findAncestorStateOfType<_AppShellState>()?.navigateToIndex(index);
   }
 
   @override
-  State<MainWrapper> createState() => MainWrapperState();
+  State<AppShell> createState() => _AppShellState();
 }
 
-class MainWrapperState extends State<MainWrapper> {
+class _AppShellState extends State<AppShell> {
   int _currentIndex = 0;
   final PageController _pageController = PageController();
 
@@ -29,8 +51,6 @@ class MainWrapperState extends State<MainWrapper> {
     const StudyScreen(),
     const SettingsScreen(),
   ];
-
-  // Public navigation method
   void navigateToIndex(int index) {
     setState(() {
       _currentIndex = index;
@@ -43,17 +63,11 @@ class MainWrapperState extends State<MainWrapper> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset:false,
-      body: SizedBox(
-        height:
-            MediaQuery.of(context).size.height -
-            MediaQuery.of(context).padding.bottom -
-            kBottomNavigationBarHeight,
-        child: PageView(
-          controller: _pageController,
-          physics: const NeverScrollableScrollPhysics(),
-          children: _screens,
-        ),
+      resizeToAvoidBottomInset: false,
+      body: PageView(
+        controller: _pageController,
+        physics: const NeverScrollableScrollPhysics(),
+        children: _screens,
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: AppColors.alph,
@@ -72,7 +86,7 @@ class MainWrapperState extends State<MainWrapper> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings),
-            label: 'settings',
+            label: 'Settings',
           ),
         ],
       ),

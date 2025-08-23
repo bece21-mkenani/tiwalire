@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class ShapeModel {
   final String name;
-  final String svgPath; // SVG path data for drawing
+  final String svgPath; 
   final Color color;
 
   const ShapeModel({
@@ -11,7 +11,6 @@ class ShapeModel {
     required this.color,
   });
 
-  // Helper to get color name
   String get colorName {
     Map<Color, String> colorNames = {
       Colors.red: 'Red',

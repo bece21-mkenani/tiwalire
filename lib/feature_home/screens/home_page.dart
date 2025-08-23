@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
+import 'package:tiwalire/back_end/providers/user_provider.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/constants/app_images.dart';
 import 'package:tiwalire/constants/strings.dart';
@@ -12,15 +13,29 @@ import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
 import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
-import 'package:tiwalire/utilities/user_profile.dart';
+
+class MainScreen extends StatelessWidget {
+  const MainScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final activeUser = Provider.of<UserProvider>(context).activeUser;
+    if (activeUser == null) {
+      return const ProfileManagerScreen();
+    }
+    return ChangeNotifierProvider(
+      create: (_) => AppDataProvider(userId: activeUser.id),
+      child: const HomeContent(),
+    );
+  }
+}
 
 class HomeContent extends StatelessWidget {
   const HomeContent({super.key});
-
   @override
   Widget build(BuildContext context) {
     final config = ImosysAppWrapper.of(context);
     final appData = Provider.of<AppDataProvider>(context, listen: true);
+    final activeUser = Provider.of<UserProvider>(context).activeUser!;
 
     return Scaffold(
       backgroundColor: AppColors.scafordbgcolor,
@@ -43,7 +58,9 @@ class HomeContent extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+                MaterialPageRoute(
+                  builder: (context) => const ProfileManagerScreen(),
+                ),
               );
             },
           ),
@@ -53,9 +70,9 @@ class HomeContent extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            GreetingWidget(name: UserProfile.name),
+            GreetingWidget(name: activeUser.name),
             const SizedBox(height: 25),
-            NativeAutoCarousel(
+            const NativeAutoCarousel(
               imagePaths: [
                 AppImages.image0,
                 AppImages.image1,
@@ -74,28 +91,28 @@ class HomeContent extends StatelessWidget {
                     label: '📚 Learn',
                     color: Colors.blue,
                     icon: Icons.book,
-                    onTap: () => MainWrapper.navigateTo(context, 1),
+                    onTap: () => AppShell.navigateTo(context, 1),
                   ),
                   NavButton(
                     context: context,
                     label: '🎮 Play',
                     color: Colors.green,
                     icon: Icons.gamepad,
-                    onTap: () => MainWrapper.navigateTo(context, 2),
+                    onTap: () => AppShell.navigateTo(context, 2),
                   ),
                   NavButton(
                     context: context,
                     label: '📖 Study',
                     color: Colors.orange.shade400,
                     icon: Icons.bookmark_add,
-                    onTap: () => MainWrapper.navigateTo(context, 3),
+                    onTap: () => AppShell.navigateTo(context, 3),
                   ),
                   NavButton(
                     context: context,
                     label: '⚙ Settings',
                     color: Colors.purple,
                     icon: Icons.settings,
-                    onTap: () => MainWrapper.navigateTo(context, 4),
+                    onTap: () => AppShell.navigateTo(context, 4),
                   ),
                 ],
               ),

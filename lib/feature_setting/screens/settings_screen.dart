@@ -33,15 +33,11 @@ class SettingsScreen extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-              // Profile Header
               const ProfileHeader(),
-
-              // Settings List
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    // Section Header
                     Padding(
                       padding: const EdgeInsets.only(left: 16, bottom: 8),
                       child: ImosysTextWidget(
@@ -54,8 +50,6 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
-                    // Settings Cards
                     Card(
                       elevation: 4,
                       shape: RoundedRectangleBorder(
@@ -69,7 +63,6 @@ class SettingsScreen extends StatelessWidget {
                         }).toList(),
                       ),
                     ),
-                    // Sound Settings
                     Padding(
                       padding: const EdgeInsets.only(
                         top: 20,

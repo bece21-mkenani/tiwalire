@@ -1,10 +1,9 @@
-// app_data_adapter.dart
 import 'package:hive/hive.dart';
 import 'package:tiwalire/back_end/models/app_model.dart';
 
 class AppDataAdapter extends TypeAdapter<AppData> {
   @override
-  final int typeId = 1; 
+  final int typeId = 1;
 
   @override
   AppData read(BinaryReader reader) {
@@ -19,7 +18,7 @@ class AppDataAdapter extends TypeAdapter<AppData> {
   @override
   void write(BinaryWriter writer, AppData obj) {
     writer
-      ..writeByte(4) // Number of fields
+      ..writeByte(4)
       ..writeString(obj.currentUserId ?? '')
       ..writeInt(obj.dailyTarget)
       ..writeInt(obj.completedToday)

@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
+import 'package:tiwalire/constants/app_colors.dart';
+import 'package:tiwalire/feature_setting/models/setting_model.dart';
 
 class ProgressManager {
-  static const List<String> _progressKeys = [
-    'alphabet_progress',
-    'numbers_progress',
-    'shapes_progress',
-  ];
-
-  static void resetAllProgress(BuildContext context) {
+  static void resetCurrentUserProgress(
+    BuildContext context,
+    UserModel activeUser,
+  ) {
     final box = Hive.box('progressBox');
 
-    for (final key in _progressKeys) {
-      box.put(key, 0);
-    }
+    box.delete(activeUser.id);
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('All progress has been reset!'),
+      SnackBar(
+        content: ImosysTextWidget(
+          text: 'Progress for ${activeUser.name} has been reset!',
+          size: 18,
+          align: TextAlign.center,
+          color: AppColors.white,
+        ),
         backgroundColor: Colors.green,
       ),
     );

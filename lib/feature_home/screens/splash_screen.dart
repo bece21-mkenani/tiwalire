@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'package:imosys_flutter_package/functions/dialogs.dart';
-import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
@@ -18,8 +15,7 @@ class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   late AnimationController _titleController;
   late AnimationController _bounceController;
-  final TextEditingController _nameController = TextEditingController();
-  bool _showLoginForm = false;
+  bool _showButton = false;
 
   @override
   void initState() {
@@ -34,9 +30,9 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
       duration: const Duration(seconds: 12),
     )..repeat(reverse: true);
-
+    
     Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _showLoginForm = true);
+      if (mounted) setState(() => _showButton = true);
     });
   }
 
@@ -44,64 +40,13 @@ class _SplashScreenState extends State<SplashScreen>
   void dispose() {
     _titleController.dispose();
     _bounceController.dispose();
-    _nameController.dispose();
     super.dispose();
   }
 
-  Future<void> _saveAndNavigate() async {
-    FocusManager.instance.primaryFocus?.unfocus();
-    final name = _nameController.text.trim();
-    if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: ImosysTextWidget(
-            text: 'Please enter your name',
-            align: TextAlign.center,
-            color: AppColors.white,
-            size: 16,
-          ),
-          backgroundColor: AppColors.deepGreen,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-      );
-      return;
-    }
-    ImosysDialogs.loadingWithMessage(
-      context: context,
-      message: "Please wait...",
-      circularProgressColor:AppColors.deepGreen,
-      dialogMessageColor: AppColors.deepGreen,
-      
+  void _navigateToHome() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const MainWrapper()),
     );
-    try {
-      await Future.delayed(const Duration(milliseconds: 4000));
-      // Access to hive user name box
-      final nameBox = Hive.box('user_profile_box');
-      await nameBox.put('child_name', name);
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => const MainWrapper()));
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: ImosysTextWidget(
-            text: 'Error saving name: $e',
-            align: TextAlign.center,
-            color: AppColors.white,
-            size: 16,
-          ),
-          backgroundColor: AppColors.deepGreen,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-      );
-    }
   }
 
   Widget _buildBouncingLetter(String letter, Color color) {
@@ -141,53 +86,26 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
   }
-
-  Widget _buildLoginForm() {
+  Widget _buildStartButton() {
     return Padding(
       padding: const EdgeInsets.only(top: 40),
-      child: Column(
-        children: [
-          // Name Input Field
-          Container(
-            width: 250,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.9),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: TextField(
-              controller: _nameController,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(fontSize: 20),
-              decoration: InputDecoration(
-                hintText: "Enter your name",
-                hintStyle: GoogleFonts.poppins(color: Colors.grey),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 15),
-              ),
-            ),
+      child: ElevatedButton(
+        onPressed: _navigateToHome,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.deepGreen,
+          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
           ),
-          const SizedBox(height: 20),
-
-          // Login Button
-          ElevatedButton(
-            onPressed: _saveAndNavigate,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.deepGreen,
-              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(30),
-              ),
-            ),
-            child: Text(
-              "Start Learning!",
-              style: GoogleFonts.poppins(
-                fontSize: 20,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+        ),
+        child: Text(
+          "Start Learning!",
+          style: GoogleFonts.poppins(
+            fontSize: 20,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
           ),
-        ],
+        ),
       ),
     );
   }
@@ -231,13 +149,12 @@ class _SplashScreenState extends State<SplashScreen>
                     },
                   ),
                   const SizedBox(height: 10),
-                  ImosysTextWidget(
+                  const ImosysTextWidget(
                     text: "Fun learning for bright minds!",
                     size: 18,
                     color: AppColors.offWhite,
                   ),
-
-                  if (_showLoginForm) _buildLoginForm(),
+                  if (_showButton) _buildStartButton(),
                 ],
               ),
             ),

@@ -52,9 +52,9 @@ class _LearningCardState extends State<LearningCard>
         ),
         child: Column(
           children: [
-            // Progress indicator
             Container(
-              height: 4,
+              height: 6,
+              width: 200.0,
               decoration: BoxDecoration(
                 color: AppColors.muted,
                 borderRadius: const BorderRadius.only(
@@ -82,7 +82,6 @@ class _LearningCardState extends State<LearningCard>
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      // Icon
                       Container(
                         width: 240,
                         height: 150,
@@ -105,10 +104,7 @@ class _LearningCardState extends State<LearningCard>
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 20),
-
-                      // Title
                       ImosysTextWidget(
                         text: widget.category.title,
                         style: const TextStyle(
@@ -118,10 +114,7 @@ class _LearningCardState extends State<LearningCard>
                         ),
                         align: TextAlign.center,
                       ),
-
                       const SizedBox(height: 8),
-
-                      // Description
                       ImosysTextWidget(
                         text: widget.category.description,
                         style: GoogleFonts.lato(
@@ -137,8 +130,6 @@ class _LearningCardState extends State<LearningCard>
                       ),
 
                       const SizedBox(height: 24),
-
-                      // Action Button
                       Container(
                         width: double.infinity,
                         height: 48,

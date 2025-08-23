@@ -1,34 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hive_flutter/adapters.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:tiwalire/back_end/adapters/app_data_adapter.dart';
-import 'package:tiwalire/back_end/adapters/profile_adapter.dart';
-import 'package:tiwalire/back_end/models/app_model.dart';
-import 'package:tiwalire/back_end/providers/app_data_provider.dart';
+import 'package:tiwalire/back_end/adapters/user_model_adapter.dart';
+import 'package:tiwalire/back_end/providers/achive_provider.dart';
+import 'package:tiwalire/back_end/providers/user_provider.dart';
+import 'package:tiwalire/feature_home/screens/splash_screen.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
-import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
-import 'package:tiwalire/learn_tab/numbers/providers/number_provider.dart';
-import 'package:tiwalire/play_tab/animal_sounds/providers/quiz_provider.dart';
 import 'package:tiwalire/feature_setting/providers/settings_provider.dart';
+import 'package:tiwalire/play_tab/animal_sounds/providers/quiz_provider.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/play_tab/ballonPop/providers/balloon_provider.dart';
 import 'package:tiwalire/play_tab/shape_sorter/provider/shape_provider.dart';
-import 'package:tiwalire/feature_home/screens/splash_screen.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  await Hive.openBox('user_profile_box');
-  Hive.registerAdapter(AppDataAdapter());
-  await Hive.openBox<AppData>('appData');
-  Hive.registerAdapter(ProfileAdapter());
-  await Hive.openBox<Profile>('profiles_box');
-  await Hive.initFlutter();
+  Hive.registerAdapter(UserModelAdapter());
+  await Hive.openBox<UserModel>('users');
+  await Hive.openBox<String>('userSession');
   await Hive.openBox('progressBox');
-
+  await Hive.openBox('achievements');
+ 
   runApp(
     ImosysAppWrapper(
       config: ImosysConfig(
@@ -42,7 +37,7 @@ void main() async {
         defaultContainerRadius: 16.0,
         primaryButtonTextColor: Colors.white,
       ),
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
@@ -54,13 +49,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => SettingsProvider()),
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => AchievementProvider()),
         ChangeNotifierProvider(create: (context) => QuizProvider()),
         ChangeNotifierProvider(create: (context) => BalloonProvider()),
         ChangeNotifierProvider(create: (context) => ShapeSorterProvider()),
-        ChangeNotifierProvider(create: (context) => AlphabetProvider()),
-        ChangeNotifierProvider(create: (context) => NumberProvider()),
-        ChangeNotifierProvider(create: (context) => AppDataProvider()),
+        ChangeNotifierProvider(create: (context) => SettingsProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

@@ -9,7 +9,6 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/learn_tab/alphabet/providers/alphabet_provider.dart';
 import 'package:tiwalire/learn_tab/alphabet/widgets/alphabet_card.dart';
 import 'package:tiwalire/learn_tab/alphabet/widgets/alphabet_tracing_canvas.dart';
-import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/utilities/app_tills.dart';
 
 class AlphabetScreen extends StatelessWidget {
@@ -69,10 +68,7 @@ class AlphabetScreen extends StatelessWidget {
                       foregroundColor: AppColors.white,
                       onPressed: () {
                         AppUtils.completeGame(context);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => NumberScreen()),
-                        );
+                        Navigator.of(context).pop();
                       },
                       child: ImosysTextWidget(
                         text: 'Complete',

@@ -4,7 +4,9 @@ import 'package:tiwalire/learn_tab/shapes/models/shape_model.dart';
 
 class ShapeProvider extends ChangeNotifier {
 
-  final List<ShapeModel> _shapes = [
+  final String userId;
+
+final List<ShapeModel> _shapes = [
       ShapeModel(
         name: 'Circle',
         svgPath: 'M50,0 A50,50 0 1,1 50,100 A50,50 0 1,1 50,0 Z',
@@ -42,27 +44,37 @@ class ShapeProvider extends ChangeNotifier {
       ),
   ];
 
+
   late int _currentIndex;
   final Box _progressBox = Hive.box('progressBox');
-  final String _progressKey = 'shapes_progress';  
 
-  
-  ShapeProvider() {
-    _currentIndex = _progressBox.get(_progressKey, defaultValue: 0);
+  final String _progressKey = 'shapes';
+
+ 
+  ShapeProvider({required this.userId}) {
+   
+    final Map<dynamic, dynamic> userProgress = _progressBox.get(userId, defaultValue: {});
+    _currentIndex = userProgress[_progressKey] ?? 0;
   }
+
 
   ShapeModel get currentShape => _shapes[_currentIndex];
   int get currentIndex => _currentIndex;
   int get totalShapes => _shapes.length;
-
- 
   bool get isLastShape => _currentIndex == _shapes.length - 1;
+
+
+  void _saveProgress() {
+    final Map<dynamic, dynamic> userProgress = _progressBox.get(userId, defaultValue: {});
+    userProgress[_progressKey] = _currentIndex;
+    _progressBox.put(userId, userProgress);
+  }
 
 
   void nextShape() {
     if (_currentIndex < _shapes.length - 1) {
       _currentIndex++;
-      _progressBox.put(_progressKey, _currentIndex);
+      _saveProgress();
       notifyListeners();
     }
   }
@@ -70,19 +82,14 @@ class ShapeProvider extends ChangeNotifier {
   void previousShape() {
     if (_currentIndex > 0) {
       _currentIndex--;
-      _progressBox.put(_progressKey, _currentIndex);
+      _saveProgress();
       notifyListeners();
     }
   }
-// Resetting  progress
-   void resetProgress() {
+
+  void resetProgress() {
     _currentIndex = 0;
-    _progressBox.put(_progressKey, 0); 
+    _saveProgress();
     notifyListeners();
   }
 }
-
-
-
-
-
