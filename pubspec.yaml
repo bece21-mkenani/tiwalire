@@ -52,7 +52,6 @@ flutter:
     - assets/images/
     - assets/avatars/
     - assets/sounds/
-    - assets/alph_sound/
     - assets/pdfs/alphabet.pdf
     - assets/pdfs/numbers.pdf
     - assets/pdfs/shape_colors.pdf

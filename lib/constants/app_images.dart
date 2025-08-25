@@ -23,13 +23,46 @@ class AppImages {
   static const String avatar1 = 'assets/avatars/avatar1.jpg';
   static const String avatar2 = 'assets/avatars/avatar2.jpg';
   static const String avatar3 = 'assets/avatars/avatar3.png';
+
   // alphabet images
   static const String apple = "assets/images/apple.jpg";
   static const String ball = "assets/images/ball.jpg";
   static const String goat = "assets/images/goat.jpg";
+  static const String cat = "assets/images/cat.jpg";
+  static const String dog = "assets/images/dog.jpg";
+  static const String elephant = "assets/images/elephant.png";
+  static const String house = "assets/images/house.jpg";
+  static const String fish = "assets/images/fish.jpg";
+  static const String iceCream = "assets/images/iceCream.png";
+  static const String kite = "assets/images/kite.jpg";
+  static const String jar = "assets/images/jar.jpg";
+  static const String lion = "assets/images/lion.jpg";
+  static const String moon = "assets/images/moon.jpg";
+  static const String umbrella = "assets/images/mbrella.png";
+  static const String nest = "assets/images/nest.jpg";
+  static const String queen = "assets/images/queen.png";
+  static const String rabbit = "assets/images/rabbit.jpg";
+  static const String sun = "assets/images/sun.png";
+  static const String train = "assets/images/train.jpg";
+  static const String watermelon = "assets/images/watermelon.jpg";
+  static const String xylophone = "assets/images/xylophone.jpg";
+  static const String yoyo = "assets/images/yoyo.png";
+  static const String zebra = "assets/images/zebra.jpg";
+  static const String van = "assets/images/van.jpg";
+  static const String orange = "assets/images/orange.jpg";
+
   // numbering images
   static const String one = "assets/images/one.jpg";
   static const String two = "assets/images/two.jpg";
+  static const String three = "assets/images/three.jpg";
+  static const String four = "assets/images/four.jpg";
+  static const String five = "assets/images/five.jpg";
+  static const String six = "assets/images/six.jpg";
+  static const String seven = "assets/images/seven.jpg";
+  static const String eight = "assets/images/eight.jpg";
+  static const String nine = "assets/images/nine.jpg";
+  static const String ten = "assets/images/ten.jpg";
+
   // study images
   static const String shap = "assets/images/shap.jpg";
   static const String color = "assets/images/colors.jpg";

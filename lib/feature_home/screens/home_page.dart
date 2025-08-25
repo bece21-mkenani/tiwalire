@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
@@ -14,18 +15,17 @@ import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 
+
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final activeUser = Provider.of<UserProvider>(context).activeUser;
     if (activeUser == null) {
       return const ProfileManagerScreen();
     }
-    return ChangeNotifierProvider(
-      create: (_) => AppDataProvider(userId: activeUser.id),
-      child: const HomeContent(),
-    );
+    return const HomeContent();
   }
 }
 
@@ -34,7 +34,6 @@ class HomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final config = ImosysAppWrapper.of(context);
-    final appData = Provider.of<AppDataProvider>(context, listen: true);
     final activeUser = Provider.of<UserProvider>(context).activeUser!;
 
     return Scaffold(
@@ -58,9 +57,7 @@ class HomeContent extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const ProfileManagerScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const ProfileManagerScreen()),
               );
             },
           ),
@@ -117,7 +114,14 @@ class HomeContent extends StatelessWidget {
                 ],
               ),
             ),
-            DailyProgress(completed: appData.dailyTargetText),
+            ValueListenableBuilder(
+              valueListenable: Hive.box('progressBox').listenable(keys: [activeUser.id]),
+              builder: (context, box, widget) {
+              
+                final appData = AppDataProvider(userId: activeUser.id);
+                return DailyProgress(completed: appData.dailyTargetText);
+              },
+            ),
           ],
         ),
       ),

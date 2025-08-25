@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:imosys_flutter_package/widgets/imosys_button.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_home/screens/main_screen.dart';
@@ -30,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
       duration: const Duration(seconds: 12),
     )..repeat(reverse: true);
-    
+
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) setState(() => _showButton = true);
     });
@@ -44,9 +45,9 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   void _navigateToHome() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const MainWrapper()),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const MainWrapper()));
   }
 
   Widget _buildBouncingLetter(String letter, Color color) {
@@ -86,26 +87,20 @@ class _SplashScreenState extends State<SplashScreen>
       ),
     );
   }
+
   Widget _buildStartButton() {
     return Padding(
       padding: const EdgeInsets.only(top: 40),
-      child: ElevatedButton(
-        onPressed: _navigateToHome,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.deepGreen,
-          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
-        ),
-        child: Text(
-          "Start Learning!",
-          style: GoogleFonts.poppins(
-            fontSize: 20,
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+      child: ImosysButton(
+        width:200,
+        text: "Start Learning!",
+        onTap: _navigateToHome,
+        color: AppColors.deepGreen,
+        textColor: Colors.white,
+        textSize: 20,
+        textFontWeight: FontWeight.bold,
+        textFontFamily: GoogleFonts.poppins().fontFamily,
+        verticalPadding:6,
       ),
     );
   }

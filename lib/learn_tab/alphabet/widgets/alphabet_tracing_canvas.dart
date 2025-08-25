@@ -1,6 +1,3 @@
-// features/alphabet/widgets/alphabet_tracing_canvas.dart
-// Allows child to trace the letter on screen and lets the parent screen clear it
-
 import 'package:flutter/material.dart';
 
 class AlphabetTracingCanvas extends StatefulWidget {
@@ -12,9 +9,7 @@ class AlphabetTracingCanvas extends StatefulWidget {
 }
 
 class AlphabetTracingCanvasState extends State<AlphabetTracingCanvas> {
-  List<Offset> _points = [];
-
-  // Function to clear the drawing (called from parent)
+  final List<Offset> _points = [];
   void clearDrawing() {
     setState(() {
       _points.clear();
@@ -46,25 +41,32 @@ class _TracingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Draw background letter
     final textPainter = TextPainter(
       text: TextSpan(
         text: letter,
         style: TextStyle(
           fontSize: 200,
           color: Colors.grey.withOpacity(0.3),
+          fontWeight: FontWeight.bold,
         ),
       ),
       textDirection: TextDirection.ltr,
     );
     textPainter.layout();
-    textPainter.paint(canvas, Offset((size.width - textPainter.width) / 2, 50));
 
-    // Draw traced path
+    textPainter.paint(
+      canvas,
+      Offset(
+        (size.width - textPainter.width) / 2,
+        (size.height - textPainter.height) / 2,
+      ),
+    );
+
     final paint = Paint()
       ..color = Colors.blue
-      ..strokeWidth = 8.0
+      ..strokeWidth = 12.0
       ..strokeCap = StrokeCap.round;
+
     for (int i = 0; i < points.length - 1; i++) {
       if (points[i] != Offset.zero && points[i + 1] != Offset.zero) {
         canvas.drawLine(points[i], points[i + 1], paint);

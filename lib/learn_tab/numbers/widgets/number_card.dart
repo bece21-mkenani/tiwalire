@@ -1,6 +1,4 @@
 
-
-// Card widget for displaying a number, image, and name
 import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
 import 'package:tiwalire/constants/app_colors.dart';

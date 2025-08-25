@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:tiwalire/constants/app_colors.dart';
 import 'dart:math' as math;
-import 'package:tiwalire/learn_tab/shapes/models/shape_model.dart'; // Added math import
+import 'package:tiwalire/learn_tab/shapes/models/shape_model.dart';
 
 class ShapeCanvas extends StatefulWidget {
   final ShapeModel shape;
@@ -10,15 +10,16 @@ class ShapeCanvas extends StatefulWidget {
   const ShapeCanvas({super.key, required this.shape});
 
   @override
-  State<ShapeCanvas> createState() => _ShapeCanvasState();
+  // THIS IS THE CORRECTED LINE
+  ShapeCanvasState createState() => ShapeCanvasState();
 }
 
-class _ShapeCanvasState extends State<ShapeCanvas> {
+class ShapeCanvasState extends State<ShapeCanvas> {
   final List<Offset> _points = [];
   Color _currentColor = Colors.black;
   double _strokeWidth = 8.0;
 
-  void _clearCanvas() {
+  void clearCanvas() {
     setState(() => _points.clear());
   }
 
@@ -27,7 +28,6 @@ class _ShapeCanvasState extends State<ShapeCanvas> {
   }
 
   Widget _buildControls() {
-    // Added _buildControls method
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -43,19 +43,18 @@ class _ShapeCanvasState extends State<ShapeCanvas> {
       ),
       child: Column(
         children: [
-          // Color palette
           _buildColorPalette(),
           const SizedBox(height: 16),
-
-          // Brush size slider
           _buildBrushSlider(),
           const SizedBox(height: 16),
-
-          // Clear button
           ElevatedButton.icon(
             icon: const Icon(Icons.cleaning_services),
-            label: ImosysTextWidget(text: 'Eraze',size: 18,color: AppColors.white,),
-            onPressed: _clearCanvas,
+            label: const ImosysTextWidget(
+              text: 'Erase',
+              size: 18,
+              color: AppColors.white,
+            ),
+            onPressed: clearCanvas,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.orange[800],
               foregroundColor: Colors.white,
@@ -68,8 +67,7 @@ class _ShapeCanvasState extends State<ShapeCanvas> {
   }
 
   Widget _buildColorPalette() {
-    final colors = const [
-      // Made colors list constant
+    const colors = [
       Colors.red,
       Colors.blue,
       Colors.green,
@@ -143,6 +141,7 @@ class _ShapeCanvasState extends State<ShapeCanvas> {
           child: GestureDetector(
             onPanStart: (d) => _addPoint(d.localPosition),
             onPanUpdate: (d) => _addPoint(d.localPosition),
+            onPanEnd: (d) => _points.add(Offset.zero),
             child: CustomPaint(
               painter: _ShapePainter(
                 shape: widget.shape,
@@ -167,7 +166,6 @@ class _ShapePainter extends CustomPainter {
   final double strokeWidth;
 
   const _ShapePainter({
-    // Made constructor const
     required this.shape,
     required this.userPoints,
     required this.userColor,
@@ -321,22 +319,18 @@ class _ShapePainter extends CustomPainter {
   }
 
   void _drawUserPath(Canvas canvas) {
-    if (userPoints.isEmpty) return;
+    final paint = Paint()
+      ..color = userColor
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
 
-    final path = Path()..moveTo(userPoints[0].dx, userPoints[0].dy);
-    for (var i = 1; i < userPoints.length; i++) {
-      path.lineTo(userPoints[i].dx, userPoints[i].dy);
+    for (int i = 0; i < userPoints.length - 1; i++) {
+      if (userPoints[i] != Offset.zero && userPoints[i + 1] != Offset.zero) {
+        canvas.drawLine(userPoints[i], userPoints[i + 1], paint);
+      }
     }
-
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = userColor
-        ..strokeWidth = strokeWidth
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..style = PaintingStyle.stroke,
-    );
   }
 
   @override
