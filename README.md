@@ -1,4 +1,5 @@
 # 📚 Tiwalire Learning App
+## Fun learning for bright minds!!
 
 ![Tiwalire App Banner](https://placehold.co/1200x400/FFA726/FFFFFF/png?text=Tiwalire+Learning+App)
 
@@ -100,8 +101,10 @@ If you have a suggestion that would make this better, please fork the repo and c
 4.  Push to the Branch (`git push origin feature/AmazingFeature`)
 5.  Open a Pull Request
 
----
+## 🤝 Get In-touch
+ * **My Portfolio**
+   * [mkenani.com]()
 
-## 📄 License
+
 
 Distributed under the MIT License. See `LICENSE.txt` for more information.
