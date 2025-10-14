@@ -7,6 +7,7 @@ import 'package:tiwalire/constants/app_colors.dart';
 import 'package:tiwalire/feature_setting/models/setting_model.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 import 'package:tiwalire/utilities/reset_helper.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 class SettingsProvider with ChangeNotifier {
   bool _soundEnabled = true;
@@ -59,10 +60,7 @@ class SettingsProvider with ChangeNotifier {
   }
 
   void _navigateToProfiles(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const ProfileManagerScreen()),
-    );
+    Navigator.push(context, SlideLeftRoute(page: ProfileManagerScreen()));
   }
 
   void _showResetDialog(BuildContext context, UserModel activeUser) {

@@ -7,6 +7,7 @@ import 'package:tiwalire/constants/strings.dart';
 import 'package:tiwalire/feature_study/data/study_materials_data.dart';
 import 'package:tiwalire/feature_study/models/study_material.dart';
 import 'package:tiwalire/feature_study/screens/pdf_viewer_screen.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 class StudyScreen extends StatelessWidget {
   const StudyScreen({super.key});
@@ -31,9 +32,11 @@ class StudyScreen extends StatelessWidget {
     );
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) =>
-            PdfViewerScreen(pdfPath: material.assetPath, title: material.title),
+      SlideLeftRoute(
+        page: PdfViewerScreen(
+          pdfPath: material.assetPath,
+          title: material.title,
+        ),
       ),
     );
   }
@@ -128,12 +131,7 @@ class StudyScreen extends StatelessWidget {
                                 Text(
                                   material.description,
                                   textAlign: TextAlign.center,
-                                  style: GoogleFonts.lato(
-                                    fontSize: 14,
-                                    
-                                    
-                                    
-                                  ),
+                                  style: GoogleFonts.lato(fontSize: 14),
                                 ),
                               ],
                             ),

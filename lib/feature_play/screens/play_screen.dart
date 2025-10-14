@@ -7,6 +7,7 @@ import 'package:tiwalire/constants/strings.dart';
 import 'package:tiwalire/feature_play/providers/game_data.dart';
 import 'package:tiwalire/feature_play/widgets/game_grid.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 class PlayScreen extends StatelessWidget {
   const PlayScreen({super.key});
@@ -37,7 +38,7 @@ class PlayScreen extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => ProfileManagerScreen()),
+                SlideLeftRoute(page: const ProfileManagerScreen()),
               );
             },
           ),

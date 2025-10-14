@@ -14,6 +14,7 @@ import 'package:tiwalire/feature_home/widgets/nav_buttons.dart';
 import 'package:tiwalire/feature_home/widgets/progress_indicator.dart';
 import 'package:tiwalire/feature_home/widgets/slider.dart';
 import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 
 class MainScreen extends StatelessWidget {
@@ -57,7 +58,7 @@ class HomeContent extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const ProfileManagerScreen()),
+                SlideLeftRoute(page: const ProfileManagerScreen()),
               );
             },
           ),

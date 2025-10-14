@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:imosys_flutter_package/widgets/imosys_text_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
@@ -18,7 +19,7 @@ import 'package:tiwalire/learn_tab/numbers/providers/number_provider.dart';
 import 'package:tiwalire/learn_tab/numbers/screens/number_screen.dart';
 import 'package:tiwalire/learn_tab/shapes/data/shapes_repository.dart';
 import 'package:tiwalire/learn_tab/shapes/screens/shapes_colors_screen.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 class LearnScreen extends StatefulWidget {
   const LearnScreen({super.key});
@@ -61,9 +62,7 @@ class _LearnScreenState extends State<LearnScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const ProfileManagerScreen(),
-                ),
+                SlideLeftRoute(page: const ProfileManagerScreen()),
               );
             },
           ),
@@ -172,9 +171,7 @@ class _LearnScreenState extends State<LearnScreen> {
 
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => screenWithProvider,
-                            ),
+                            SlideLeftRoute(page: screenWithProvider),
                           );
                         },
                       );
@@ -248,9 +245,7 @@ class _LearnScreenState extends State<LearnScreen> {
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(
-                                      builder: (_) => const StudyScreen(),
-                                    ),
+                                    SlideLeftRoute(page: const StudyScreen()),
                                   );
                                 },
                                 child: Row(

@@ -5,6 +5,7 @@ import 'package:tiwalire/play_tab/animal_sounds/screens/quiz_screen.dart';
 import 'package:tiwalire/play_tab/ballonPop/screens/balloon_screen.dart';
 import 'package:tiwalire/play_tab/latterMatch/screens/alphabet_screen.dart';
 import 'package:tiwalire/play_tab/shape_sorter/screens/shape_screen.dart';
+import 'package:tiwalire/utilities/slide_left.dart';
 
 class GameGrid extends StatelessWidget {
   final List<Game> games;
@@ -31,27 +32,14 @@ class GameGrid extends StatelessWidget {
           // controlling the tap action for each game
           onTap: () {
             if (game.id == 'animal_sounds') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => QuizScreen()),
-              );
+              Navigator.push(context, SlideLeftRoute(page: QuizScreen()));
             } else if (game.id == 'match_letter') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AlphabetScreen()),
-              );
+               Navigator.push(context, SlideLeftRoute(page: AlphabetScreen()));
             } else if (game.id == 'balloon_pop') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => BalloonScreen()),
-              );
-            }else if (game.id == 'shape_sorter') {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ShapeSorterScreen()),
-              );
+              Navigator.push(context, SlideLeftRoute(page: BalloonScreen()));
+            } else if (game.id == 'shape_sorter') {
+               Navigator.push(context, SlideLeftRoute(page: ShapeSorterScreen()));
             }
-
             // Add more routes for other games as needed
           },
         );

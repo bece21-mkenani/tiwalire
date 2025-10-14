@@ -10,7 +10,6 @@ import 'package:tiwalire/feature_setting/screens/profile_manager_screen.dart';
 import 'package:tiwalire/feature_setting/screens/settings_screen.dart';
 import 'package:tiwalire/feature_study/screens/study_screen.dart';
 
-// This widget remains the same. It decides which screen to show based on login status.
 class MainWrapper extends StatelessWidget {
   const MainWrapper({super.key});
 
