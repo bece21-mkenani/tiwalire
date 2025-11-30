@@ -103,7 +103,7 @@ If you have a suggestion that would make this better, please fork the repo and c
 
 ## 🤝 Get In-touch
  * **My Portfolio**
-   * [mkenani.com](https://bece21-mkenani.github.io/myBrand/)
+   * [mkenani.com](https://mkenani.vercel.app/)
 
 
 

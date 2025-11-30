@@ -2,7 +2,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:imosys_flutter_package/imosys_flutter_package.dart';
-import 'package:imosys_flutter_package/widgets/imosys_button.dart';
 import 'package:provider/provider.dart';
 import 'package:tiwalire/back_end/providers/achive_provider.dart';
 import 'package:tiwalire/back_end/providers/app_data_provider.dart';
